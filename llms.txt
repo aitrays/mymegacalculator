@@ -1,7 +1,7 @@
 # MyMegaCalculator
 
 ## Description
-MyMegaCalculator.com is a free, privacy-first online platform offering instant, high-precision calculators and conversion tools. All calculations run entirely client-side in the user's browser using JavaScript — no personal data, inputs, or results are stored, logged, or transmitted to any server. The site serves homeowners, DIY enthusiasts, fitness practitioners, students, borrowers, and anyone needing quick, reliable math calculations without registration or ads.
+MyMegaCalculator.com is a free online platform offering calculators and conversion tools. Calculator inputs are processed client-side in the user's browser and are not intentionally stored by MyMegaCalculator. Analytics and, when enabled, advertising technologies may collect usage data as described in the privacy and cookie policies. No account registration is required to use the calculators.
 
 ## Key Features
 - 100% free calculators with no sign-up required
@@ -9,14 +9,14 @@ MyMegaCalculator.com is a free, privacy-first online platform offering instant, 
 - Mobile-friendly, responsive design
 - Comprehensive categories: Home Improvement (Tile, Square Footage, Paint), Health & Fitness (BMI, Calorie / TDEE), Finance (Loan / Mortgage), Everyday Math & Conversions (Percentage, Age, Weight, Feet to CM)
 - Multi-language support: English and Arabic (ar/)
-- Hand-coded calculators tested against known mathematical and medical standards
+- Calculators with documented formulas, assumptions, examples, and limitations
 - Educational blog with practical math guides
 
 ## Target Audience
 Homeowners, DIY enthusiasts, students, fitness enthusiasts, borrowers, contractors, and everyday users needing quick, dependable math solutions.
 
 ## Content Policy
-All calculator tools and blog content are original, manually created by the founder, and regularly reviewed for accuracy. The site does not use AI-generated calculator logic; all formulas are verified against standard mathematical and scientific references.
+Calculators and guides are published by MyMegaCalculator. Formulas, rates, assumptions, and limitations are documented on the relevant pages, worked examples are checked against the stated method, and authoritative sources are linked for regulated categories where applicable. Results are educational estimates, not professional advice.
 
 ## Key Pages (English)
 - Homepage: https://mymegacalculator.com/
@@ -49,7 +49,7 @@ All calculator tools and blog content are original, manually created by the foun
 - Feet and Inches Calculator (AR): https://mymegacalculator.com/ar/feet-and-inches-calculator
 
 ## Author
-MyMegaCalculator Team — dedicated to creating accurate, practical, and easy-to-use online calculators.
+MyMegaCalculator — publisher of the calculators and guides. See https://mymegacalculator.com/author-alex-morgan for methodology, limitations, and corrections.
 
 ## Contact
 https://mymegacalculator.com/contact

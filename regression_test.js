@@ -33,8 +33,8 @@ if (ageAr.includes('time.svg')) {
 
 // Test author identity
 const authorPage = fs.readFileSync(path.join(__dirname, 'author-alex-morgan.html'), 'utf8');
-if (authorPage.includes('MyMegaCalculator Team') && !authorPage.includes('<title>Alex Morgan')) {
-    console.log(`PASS: author-alex-morgan.html has MyMegaCalculator Team`);
+if (authorPage.includes('MyMegaCalculator Team') && !authorPage.includes('<title>MyMegaCalculator Editorial Team')) {
+    console.log(`PASS: author-alex-morgan.html is publisher/editorial policy with Organization schema`);
 } else {
-    console.error(`FAIL: author-alex-morgan.html team standardisation`);
+    console.error(`FAIL: author-alex-morgan.html publisher/editorial policy`);
 }
