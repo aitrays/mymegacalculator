@@ -26,3 +26,12 @@ input[type="radio"],input[type="checkbox"]{min-height:auto}
 .mmc-calculator-search input{width:100%;box-sizing:border-box;border:1px solid #d1d5db;border-radius:1rem;padding:.85rem 1rem;font-size:1rem;background:#fff;color:#111827}
 .mmc-search-status{margin-top:.5rem;color:#374151;font-size:.9rem}
 [hidden]{display:none!important}
+
+/* 2026-12-31 slider dots: real 48x48 hit area, small visual dot */
+.mmc-slider-dots{display:flex;justify-content:center;align-items:center;gap:0;min-height:48px}
+.mmc-slider-dots button{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;flex:0 0 48px;margin:0!important;padding:0!important;border:0!important;background:transparent!important;position:relative;cursor:pointer}
+.mmc-slider-dots button::before{content:none!important}
+.mmc-slider-dots button::after{content:"";position:absolute;top:50%;left:50%;width:9px;height:9px;border-radius:999px;background:#94a3b8;transform:translate(-50%,-50%);transition:width .2s,background .2s}
+.mmc-slider-dots button.active::after{width:24px;background:#16a34a}
+.mmc-slider-dots button:focus-visible{outline:3px solid #166534;outline-offset:-3px;border-radius:999px}
+@media (prefers-reduced-motion:reduce){.mmc-slider-dots button::after{transition:none}}

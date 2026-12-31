@@ -168,10 +168,11 @@
     </script>
 
     <!-- Preload main stylesheet to avoid render-blocking paint -->
-    <link rel="preload" href="/english-bundle.css?v=12" as="style">
-    <link rel="stylesheet" href="/english-bundle.css?v=12">
+    <link rel="preload" href="/english-bundle.css?v=13" as="style">
+    <link rel="stylesheet" href="/english-bundle.css?v=13">
     <!-- A11y & CWV patch: contrast fixes, CLS prevention, focus styles -->
-    <link rel="stylesheet" href="/a11y-perf-fixes.css">
+    <link rel="preload" href="/a11y-perf-fixes.css?v=2" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/a11y-perf-fixes.css?v=2"></noscript>
     
     <link rel="alternate" hreflang="en" href="https://mymegacalculator.com/" />
     <link rel="alternate" hreflang="ar" href="https://mymegacalculator.com/ar/" />
