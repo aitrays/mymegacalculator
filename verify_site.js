@@ -87,8 +87,77 @@ for (const url of sitemapUrls) {
   check(!url.endsWith('.html'), `sitemap.xml: .html URL ${url}`);
   check(localFileExists(new URL(url).pathname), `sitemap.xml: missing local page ${url}`);
 }
-check((sitemap.match(/<lastmod>2026-12-31<\/lastmod>/g) || []).length === sitemapUrls.length,
-  'sitemap.xml: every URL should carry the release lastmod');
+for (const match of sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
+  check(/^\d{4}-\d{2}-\d{2}$/.test(match[1]), `sitemap.xml: invalid lastmod ${match[1]}`);
+}
+check((sitemap.match(/<lastmod>/g) || []).length < sitemapUrls.length,
+  'sitemap.xml: lastmod should be limited to materially changed pages, not set on every URL');
+
+// Trust / AdSense-readiness checks: no fabricated identity, placeholder contact,
+// unsupported ratings, or absolute privacy/advertising claims.
+const bannedTrustPhrases = [
+  'Alex Morgan',
+  'john@example.com',
+  'aggregateRating',
+  'AggregateRating',
+  'never store, track, or sell',
+  'without registration or ads',
+  'manually created by the founder',
+  'does not use AI-generated',
+  'engineers, designers, and math enthusiasts',
+  'years of experience building web applications',
+  'thoroughly tested against known mathematical standards',
+  'Clinical & Epidemiological Health Guide',
+  'exhaustive medical',
+];
+for (const file of htmlFiles) {
+  const rel = path.relative(root, file);
+  const html = fs.readFileSync(file, 'utf8');
+  for (const phrase of bannedTrustPhrases) {
+    check(!html.includes(phrase), `${rel}: banned trust claim remains: ${phrase}`);
+  }
+  check(!/"@type"\s*:\s*"Person"/.test(html), `${rel}: Person schema remains; publisher should be Organization`);
+}
+const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
+for (const phrase of bannedTrustPhrases) {
+  check(!llms.includes(phrase), `llms.txt: banned trust claim remains: ${phrase}`);
+}
+for (const authorFile of ['author-alex-morgan.html', 'ar/author-alex-morgan.html']) {
+  const html = fs.readFileSync(path.join(root, authorFile), 'utf8');
+  check(html.includes('"@type":"Organization"') || html.includes('"@type": "Organization"'),
+    `${authorFile}: publisher schema should be Organization`);
+  check(!html.includes('Alex Morgan'), `${authorFile}: former persona name remains`);
+}
+
+// Sitemap/noindex consistency: indexable sitemap pages must not be noindex,
+// and noindex canonical pages must not be submitted in the sitemap.
+const sitemapPathSet = new Set(sitemapUrls.map((url) => new URL(url).pathname));
+for (const file of htmlFiles) {
+  const rel = path.relative(root, file);
+  if (rel === '404.html') continue;
+  const html = fs.readFileSync(file, 'utf8');
+  const canonical = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']+)["']/i)
+    || html.match(/<link\b[^>]*\bhref=["']([^"']+)["'][^>]*\brel=["']canonical["']/i);
+  if (!canonical) continue;
+  const pathname = new URL(canonical[1]).pathname;
+  const robots = html.match(/<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["']([^"']+)["']/i)
+    || html.match(/<meta\b[^>]*\bcontent=["']([^"']+)["'][^>]*\bname=["']robots["']/i);
+  const noindex = Boolean(robots && /noindex/i.test(robots[1]));
+  if (noindex && canonicalByPath.get(pathname) === rel) {
+    check(!sitemapPathSet.has(pathname), `${rel}: noindex page is in sitemap (${pathname})`);
+  }
+}
+for (const url of sitemapUrls) {
+  const pathname = new URL(url).pathname;
+  const rel = canonicalByPath.get(pathname);
+  check(Boolean(rel), `sitemap.xml: no canonical page found for ${url}`);
+  if (rel) {
+    const html = fs.readFileSync(path.join(root, rel), 'utf8');
+    check(!/<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["'][^"']*noindex/i.test(html)
+      && !/<meta\b[^>]*\bcontent=["'][^"']*noindex[^"']*["'][^>]*\bname=["']robots["']/i.test(html),
+    `sitemap.xml: sitemap URL is noindex (${url})`);
+  }
+}
 
 for (const required of ['calculators.html', 'ar/calculators.html', 'countries/morocco/index.html', 'images/og-bmi-calculator.jpg']) {
   check(fs.existsSync(path.join(root, required)), `missing ${required}`);
