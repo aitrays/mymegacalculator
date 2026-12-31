@@ -41,12 +41,62 @@ const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <link rel="alternate icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<meta property="og:image" content="https://mymegacalculator.com/images/og-default.jpg">
 </head><body class="bg-gray-50 text-gray-800 font-sans leading-relaxed min-h-screen flex flex-col justify-between">
 <header class="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50"><div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center"><a href="/" class="flex items-center gap-3"><div class="w-10 h-10 bg-gradient-to-tr from-green-600 to-emerald-400 rounded-xl flex items-center justify-center text-white shadow-md"><span class="text-xl">⌗</span></div><span class="text-2xl font-black tracking-tight text-gray-900">MyMega<span class="text-green-600">Calculator</span></span></a><nav class="hidden md:flex gap-6 text-sm font-semibold text-gray-600 items-center"><a href="/" class="hover:text-green-600 transition">Home</a><a href="/categories" class="text-green-600 font-bold">Categories</a><a href="/blog" class="hover:text-green-600 transition">Blog</a><div class="flex items-center gap-2 text-xs"><a href="/morocco-ir-calculator" class="px-2 py-1 rounded-lg bg-green-100 text-green-700 font-bold">EN</a><a href="/ar/morocco-ir-calculator" class="px-2 py-1 rounded-lg bg-gray-100 text-gray-500 hover:bg-green-100 hover:text-green-600">AR</a></div></nav><button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg" aria-label="Menu">☰</button></div><div id="mobileMenu" class="hidden md:hidden border-t border-gray-100 bg-white"><div class="px-4 py-3 space-y-2"><a href="/" class="block px-3 py-2">Home</a><a href="/categories" class="block px-3 py-2 text-green-600 font-semibold">Categories</a></div></div></header>
 <nav aria-label="breadcrumb" class="bg-white border-b border-gray-100"><div class="max-w-6xl mx-auto px-4 py-3 text-sm text-gray-500"><a href="/" class="hover:text-green-600">Home</a><span class="mx-2">/</span><a href="/ar/countries/morocco.html" class="hover:text-green-600">Morocco Calculators</a><span class="mx-2">/</span><span class="text-gray-800">Morocco Income Tax Calculator 2026</span></div></nav>
 <main class="max-w-4xl mx-auto px-4 py-10 w-full"><div class="text-center mb-8 space-y-2"><span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Morocco • IR 2026</span><h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Morocco Income Tax Calculator 2026</h1><p class="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto">Estimate annual and monthly IR from annual taxable net income.</p></div>
 <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-xl space-y-6"><form id="calcForm" onsubmit="return false;" class="space-y-6"><div><label for="rni" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">Annual taxable net income (MAD)</label><input id="rni" type="number" value="120000" min="0" step="100" class="w-full px-4 py-3 rounded-xl border border-gray-200"></div><div class="flex flex-wrap gap-3"><button type="button" id="calcBtn" class="px-5 py-3 rounded-xl bg-green-600 text-white font-bold hover:bg-green-700">Calculate</button><button type="button" id="resetBtn" class="px-5 py-3 rounded-xl bg-gray-100 text-gray-700 font-bold hover:bg-gray-200">Reset</button></div></form><div id="result" class="bg-gray-900 text-white rounded-2xl p-6" aria-live="polite"><div class="text-lg">Enter income and click Calculate.</div></div></div>
-<section class="mt-8 bg-white rounded-2xl p-6 border border-gray-100"><h2 class="text-xl font-bold text-gray-900">Important notes</h2><div class="mt-3 text-sm text-gray-600 space-y-2"><p>2026 schedule: 0% up to 40,000; 10% to 60,000; 20% to 80,000; 30% to 100,000; 34% to 180,000; and 37% above 180,000 MAD.</p><p>This is an estimate and does not model every special deduction or tax credit.</p></div></section><section class="mt-8 bg-green-50 rounded-2xl p-6"><h2 class="text-xl font-bold text-gray-900">More Morocco calculators</h2><div class="grid sm:grid-cols-2 gap-3 mt-4"><a class="mmc-tool-card" href="/ar/countries/morocco.html"><div class="mmc-tool-icon">🇲🇦</div><div><h3 class="font-bold">All Morocco calculators</h3><p>Explore the full Morocco calculator collection.</p></div><span>→</span></a><a class="mmc-tool-card" href="/ar/morocco-ir-calculator"><div class="mmc-tool-icon">🧾</div><div><h3 class="font-bold">النسخة العربية</h3><p>View this calculator in Arabic.</p></div><span>→</span></a></div></section></main>
+<section class="mt-8 bg-white rounded-2xl p-6 sm:p-8 border border-gray-100 space-y-8">
+  <div>
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">Understanding the Moroccan Income Tax (IR)</h2>
+    <div class="text-gray-700 space-y-4">
+      <p>The <strong>Impôt sur le Revenu (IR)</strong> is Morocco's primary personal income tax, levied on the incomes of individuals and certain business entities. For salaried employees, IR is deducted at the source by the employer under a PAYE (Pay As You Earn) system. This calculator helps you determine the amount of tax you owe based on the 2026 progressive tax schedule published by the Direction Générale des Impôts (DGI).</p>
+    </div>
+  </div>
+
+  <div>
+    <h3 class="text-xl font-bold text-gray-900 mb-3">How the Progressive Tax Brackets Work</h3>
+    <div class="text-gray-700 space-y-4">
+      <p>Moroccan income tax uses a progressive bracket system, meaning you only pay the higher tax rate on the portion of your income that falls within that specific bracket. The 2026 standard schedule for annual net taxable income is:</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>0 to 40,000 MAD:</strong> Exempt (0%)</li>
+        <li><strong>40,001 to 60,000 MAD:</strong> 10% (Minus a fixed deduction of 4,000 MAD)</li>
+        <li><strong>60,001 to 80,000 MAD:</strong> 20% (Minus a fixed deduction of 10,000 MAD)</li>
+        <li><strong>80,001 to 100,000 MAD:</strong> 30% (Minus a fixed deduction of 18,000 MAD)</li>
+        <li><strong>100,001 to 180,000 MAD:</strong> 34% (Minus a fixed deduction of 22,000 MAD)</li>
+        <li><strong>Above 180,000 MAD:</strong> 37% (Minus a fixed deduction of 27,400 MAD)</li>
+      </ul>
+      <p>Our calculator automatically applies these marginal rates and subtracts the corresponding standard deduction to give you a fast, accurate estimate.</p>
+    </div>
+  </div>
+
+  <div>
+    <h3 class="text-xl font-bold text-gray-900 mb-3">What You Should Enter</h3>
+    <div class="text-gray-700 space-y-4">
+      <p>To use this specific tool correctly, you must enter your <strong>Annual Taxable Net Income</strong> (Revenu Net Imposable). This is <em>not</em> your gross salary. The taxable net income is calculated by taking your total gross salary and subtracting mandatory social contributions (<a href="/morocco-cnss-calculator" class="text-green-600 hover:underline">CNSS</a> and <a href="/morocco-amo-calculator" class="text-green-600 hover:underline">AMO</a>) and applicable professional expense deductions. If you only know your monthly gross salary, use our <a href="/morocco-salary-calculator" class="text-green-600 hover:underline">comprehensive Net Salary Calculator</a> instead.</p>
+    </div>
+  </div>
+
+  <div>
+    <h3 class="text-xl font-bold text-gray-900 mb-3">Worked Example</h3>
+    <div class="text-gray-700 space-y-4">
+      <p>Imagine your calculated Annual Taxable Net Income is exactly <strong>120,000 MAD</strong>.</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li>Your income falls into the 34% bracket (100,001 to 180,000 MAD).</li>
+        <li>The formula is: (Income × Rate) - Standard Deduction.</li>
+        <li>Calculation: (120,000 × 0.34) - 22,000.</li>
+        <li>Result: 40,800 - 22,000 = <strong>18,800 MAD per year</strong>.</li>
+        <li>This equates to approximately <strong>1,566.67 MAD per month</strong> deducted for income tax.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bg-gray-50 rounded-xl p-5 border border-gray-200">
+    <h3 class="font-bold text-gray-900 mb-2">Assumptions and Limitations</h3>
+    <p class="text-sm text-gray-600">This calculator is an educational estimating tool focused exclusively on the standard progressive schedule. It does not account for specific tax credits, such as deductions for family dependents (charges de famille), interest payments on primary residence mortgages, or special corporate tax statuses. For an official assessment, always consult the DGI guidelines or a registered tax advisor in Morocco.</p>
+  </div>
+</section><section class="mt-8 bg-green-50 rounded-2xl p-6"><h2 class="text-xl font-bold text-gray-900">More Morocco calculators</h2><div class="grid sm:grid-cols-2 gap-3 mt-4"><a class="mmc-tool-card" href="/ar/countries/morocco.html"><div class="mmc-tool-icon">🇲🇦</div><div><h3 class="font-bold">All Morocco calculators</h3><p>Explore the full Morocco calculator collection.</p></div><span>→</span></a><a class="mmc-tool-card" href="/ar/morocco-ir-calculator"><div class="mmc-tool-icon">🧾</div><div><h3 class="font-bold">النسخة العربية</h3><p>View this calculator in Arabic.</p></div><span>→</span></a></div></section></main>
 <footer class="bg-gray-900 text-gray-300 mt-auto pt-12 pb-8"><div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 mb-10"><div><a href="/" class="text-2xl font-black text-white">MyMega<span class="text-green-500">Calculator</span></a><p class="text-gray-400 text-sm mt-3">Free, instant and practical calculators for everyday needs.</p></div><div><h3 class="text-white font-bold mb-4">Categories</h3><a class="block text-sm hover:text-green-400" href="/ar/countries/morocco.html">Morocco calculators</a></div><div><h3 class="text-white font-bold mb-4">Blog</h3><a href="/blog" class="text-gray-400 hover:text-green-400 text-sm">Read calculator guides and tips</a></div></div><div class="max-w-6xl mx-auto px-4 pt-5 border-t border-gray-800 text-xs text-gray-500">© 2026 MyMegaCalculator.com</div></footer>
 <script>
 document.getElementById('mobileMenuBtn').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('hidden'));

@@ -41,12 +41,49 @@ const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <link rel="alternate icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<meta property="og:image" content="https://mymegacalculator.com/images/og-default.jpg">
 </head><body class="bg-gray-50 text-gray-800 font-sans leading-relaxed min-h-screen flex flex-col justify-between">
 <header class="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50"><div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center"><a href="/" class="flex items-center gap-3"><div class="w-10 h-10 bg-gradient-to-tr from-green-600 to-emerald-400 rounded-xl flex items-center justify-center text-white shadow-md"><span class="text-xl">⌗</span></div><span class="text-2xl font-black tracking-tight text-gray-900">MyMega<span class="text-green-600">Calculator</span></span></a><nav class="hidden md:flex gap-6 text-sm font-semibold text-gray-600 items-center"><a href="/" class="hover:text-green-600 transition">Home</a><a href="/categories" class="text-green-600 font-bold">Categories</a><a href="/blog" class="hover:text-green-600 transition">Blog</a><div class="flex items-center gap-2 text-xs"><a href="/morocco-cnss-calculator" class="px-2 py-1 rounded-lg bg-green-100 text-green-700 font-bold">EN</a><a href="/ar/morocco-cnss-calculator" class="px-2 py-1 rounded-lg bg-gray-100 text-gray-500 hover:bg-green-100 hover:text-green-600">AR</a></div></nav><button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg" aria-label="Menu">☰</button></div><div id="mobileMenu" class="hidden md:hidden border-t border-gray-100 bg-white"><div class="px-4 py-3 space-y-2"><a href="/" class="block px-3 py-2">Home</a><a href="/categories" class="block px-3 py-2 text-green-600 font-semibold">Categories</a></div></div></header>
 <nav aria-label="breadcrumb" class="bg-white border-b border-gray-100"><div class="max-w-6xl mx-auto px-4 py-3 text-sm text-gray-500"><a href="/" class="hover:text-green-600">Home</a><span class="mx-2">/</span><a href="/ar/countries/morocco.html" class="hover:text-green-600">Morocco Calculators</a><span class="mx-2">/</span><span class="text-gray-800">Morocco CNSS Calculator 2026</span></div></nav>
 <main class="max-w-4xl mx-auto px-4 py-10 w-full"><div class="text-center mb-8 space-y-2"><span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Morocco • 2026</span><h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Morocco CNSS Calculator 2026</h1><p class="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto">Quickly estimate the monthly and annual contribution.</p></div>
 <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-xl space-y-6"><form id="calcForm" onsubmit="return false;" class="space-y-6"><div><label for="salary" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">Monthly gross salary (MAD)</label><input id="salary" type="number" value="8000" min="0" step="100" class="w-full px-4 py-3 rounded-xl border border-gray-200"></div><div class="flex flex-wrap gap-3"><button type="button" id="calcBtn" class="px-5 py-3 rounded-xl bg-green-600 text-white font-bold hover:bg-green-700">Calculate</button><button type="button" id="resetBtn" class="px-5 py-3 rounded-xl bg-gray-100 text-gray-700 font-bold hover:bg-gray-200">Reset</button></div></form><div id="result" class="bg-gray-900 text-white rounded-2xl p-6" aria-live="polite"><div class="text-lg">Enter salary and click Calculate.</div></div></div>
-<section class="mt-8 bg-white rounded-2xl p-6 border border-gray-100"><h2 class="text-xl font-bold text-gray-900">Important notes</h2><div class="mt-3 text-sm text-gray-600 space-y-2"><p>This calculator uses 4.48% on a capped base of 6,000 MAD for the employee CNSS contribution. Verify current CNSS payroll instructions before using it for official payroll.</p></div></section><section class="mt-8 bg-green-50 rounded-2xl p-6"><h2 class="text-xl font-bold text-gray-900">More Morocco calculators</h2><div class="grid sm:grid-cols-2 gap-3 mt-4"><a class="mmc-tool-card" href="/ar/countries/morocco.html"><div class="mmc-tool-icon">🇲🇦</div><div><h3 class="font-bold">All Morocco calculators</h3><p>Explore the full Morocco calculator collection.</p></div><span>→</span></a><a class="mmc-tool-card" href="/ar/morocco-cnss-calculator"><div class="mmc-tool-icon">🛡️</div><div><h3 class="font-bold">النسخة العربية</h3><p>View this calculator in Arabic.</p></div><span>→</span></a></div></section></main>
+<section class="mt-8 bg-white rounded-2xl p-6 sm:p-8 border border-gray-100 space-y-8">
+  <div>
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">Understanding Your CNSS Contribution</h2>
+    <div class="text-gray-700 space-y-4">
+      <p>The <strong>Caisse Nationale de Sécurité Sociale (CNSS)</strong> is Morocco's national social security fund. For employees working in the private sector, contributing to the CNSS is mandatory. These contributions fund various social protections, including retirement pensions, family allowances, and daily indemnities for sickness or maternity. This calculator isolates the employee's portion of the CNSS deduction, allowing you to see exactly how much of your <a href="/morocco-salary-calculator" class="text-green-600 hover:underline">gross salary</a> goes toward social security.</p>
+    </div>
+  </div>
+
+  <div>
+    <h3 class="text-xl font-bold text-gray-900 mb-3">Rates and Salary Ceilings</h3>
+    <div class="text-gray-700 space-y-4">
+      <p>The Moroccan social security system splits the financial burden between the employer and the employee. This tool calculates only the amount deducted from the employee's paycheck. The calculation relies on two key rules:</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>The Employee Rate:</strong> The standard employee contribution rate is <strong>4.48%</strong> of the gross assessable salary.</li>
+        <li><strong>The Salary Ceiling:</strong> The CNSS places a cap (plafond) on the monthly salary used to calculate this specific contribution. The current ceiling is <strong>6,000 MAD</strong>.</li>
+      </ul>
+      <p>Because of this ceiling, if your monthly gross salary is 6,000 MAD or more, your maximum CNSS deduction will remain fixed at 268.80 MAD per month. If you earn less than 6,000 MAD, the 4.48% rate applies to your full salary.</p>
+    </div>
+  </div>
+
+  <div>
+    <h3 class="text-xl font-bold text-gray-900 mb-3">Worked Examples</h3>
+    <div class="text-gray-700 space-y-4">
+      <p>Here is how the formula works in practice for two different salary scenarios:</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>Example A (Below Ceiling):</strong> If your gross salary is 4,000 MAD, the entire amount is subject to the deduction. Calculation: 4,000 × 4.48% = <strong>179.20 MAD</strong>.</li>
+        <li><strong>Example B (Above Ceiling):</strong> If your gross salary is 15,000 MAD, the contribution is only calculated on the capped limit of 6,000 MAD. Calculation: 6,000 × 4.48% = <strong>268.80 MAD</strong>.</li>
+      </ul>
+      <p>Note that this deduction is taken out before your <a href="/morocco-ir-calculator" class="text-green-600 hover:underline">Income Tax (IR)</a> is calculated, which helps lower your overall taxable income.</p>
+    </div>
+  </div>
+
+  <div class="bg-gray-50 rounded-xl p-5 border border-gray-200">
+    <h3 class="font-bold text-gray-900 mb-2">Assumptions and Limitations</h3>
+    <p class="text-sm text-gray-600">This tool specifically models the short-term and long-term benefit contribution (prestation sociales) for a standard private-sector employee. It does not include the employer's much larger share (which covers family allowances and professional training taxes). Furthermore, it assumes your entire entered salary is subject to CNSS, whereas actual payrolls may exclude certain indemnities and mileage reimbursements. Always verify official assessments with the CNSS portal.</p>
+  </div>
+</section><section class="mt-8 bg-green-50 rounded-2xl p-6"><h2 class="text-xl font-bold text-gray-900">More Morocco calculators</h2><div class="grid sm:grid-cols-2 gap-3 mt-4"><a class="mmc-tool-card" href="/ar/countries/morocco.html"><div class="mmc-tool-icon">🇲🇦</div><div><h3 class="font-bold">All Morocco calculators</h3><p>Explore the full Morocco calculator collection.</p></div><span>→</span></a><a class="mmc-tool-card" href="/ar/morocco-cnss-calculator"><div class="mmc-tool-icon">🛡️</div><div><h3 class="font-bold">النسخة العربية</h3><p>View this calculator in Arabic.</p></div><span>→</span></a></div></section></main>
 <footer class="bg-gray-900 text-gray-300 mt-auto pt-12 pb-8"><div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 mb-10"><div><a href="/" class="text-2xl font-black text-white">MyMega<span class="text-green-500">Calculator</span></a><p class="text-gray-400 text-sm mt-3">Free, instant and practical calculators for everyday needs.</p></div><div><h3 class="text-white font-bold mb-4">Categories</h3><a class="block text-sm hover:text-green-400" href="/ar/countries/morocco.html">Morocco calculators</a></div><div><h3 class="text-white font-bold mb-4">Blog</h3><a href="/blog" class="text-gray-400 hover:text-green-400 text-sm">Read calculator guides and tips</a></div></div><div class="max-w-6xl mx-auto px-4 pt-5 border-t border-gray-800 text-xs text-gray-500">© 2026 MyMegaCalculator.com</div></footer>
 <script>
 document.getElementById('mobileMenuBtn').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('hidden'));

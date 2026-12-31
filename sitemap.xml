@@ -597,4 +597,24 @@
       <changefreq>monthly</changefreq>
       <priority>0.7</priority>
       </url>
+  <url>
+      <loc>https://mymegacalculator.com/morocco-amo-calculator</loc>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+      </url>
+  <url>
+      <loc>https://mymegacalculator.com/morocco-cnss-calculator</loc>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+      </url>
+  <url>
+      <loc>https://mymegacalculator.com/morocco-ir-calculator</loc>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+      </url>
+  <url>
+      <loc>https://mymegacalculator.com/morocco-salary-calculator</loc>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+      </url>
 </urlset>

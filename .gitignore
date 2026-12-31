@@ -1,0 +1,8 @@
+node_modules/
+*.bak
+audit*.json
+output_utf8.json
+git_diff_output.txt
+temp-test/
+.DS_Store
+Thumbs.db

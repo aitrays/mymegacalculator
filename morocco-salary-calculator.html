@@ -41,12 +41,57 @@ const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <link rel="alternate icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<meta property="og:image" content="https://mymegacalculator.com/images/og-default.jpg">
 </head><body class="bg-gray-50 text-gray-800 font-sans leading-relaxed min-h-screen flex flex-col justify-between">
 <header class="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50"><div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center"><a href="/" class="flex items-center gap-3"><div class="w-10 h-10 bg-gradient-to-tr from-green-600 to-emerald-400 rounded-xl flex items-center justify-center text-white shadow-md"><span class="text-xl">⌗</span></div><span class="text-2xl font-black tracking-tight text-gray-900">MyMega<span class="text-green-600">Calculator</span></span></a><nav class="hidden md:flex gap-6 text-sm font-semibold text-gray-600 items-center"><a href="/" class="hover:text-green-600 transition">Home</a><a href="/categories" class="text-green-600 font-bold">Categories</a><a href="/blog" class="hover:text-green-600 transition">Blog</a><div class="flex items-center gap-2 text-xs"><a href="/morocco-salary-calculator" class="px-2 py-1 rounded-lg bg-green-100 text-green-700 font-bold">EN</a><a href="/ar/morocco-salary-calculator" class="px-2 py-1 rounded-lg bg-gray-100 text-gray-500 hover:bg-green-100 hover:text-green-600">AR</a></div></nav><button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg" aria-label="Menu">☰</button></div><div id="mobileMenu" class="hidden md:hidden border-t border-gray-100 bg-white"><div class="px-4 py-3 space-y-2"><a href="/" class="block px-3 py-2">Home</a><a href="/categories" class="block px-3 py-2 text-green-600 font-semibold">Categories</a></div></div></header>
 <nav aria-label="breadcrumb" class="bg-white border-b border-gray-100"><div class="max-w-6xl mx-auto px-4 py-3 text-sm text-gray-500"><a href="/" class="hover:text-green-600">Home</a><span class="mx-2">/</span><a href="/ar/countries/morocco.html" class="hover:text-green-600">Morocco Calculators</a><span class="mx-2">/</span><span class="text-gray-800">Morocco Net Salary Calculator 2026</span></div></nav>
 <main class="max-w-4xl mx-auto px-4 py-10 w-full"><div class="text-center mb-8 space-y-2"><span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Morocco • Salary 2026</span><h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Morocco Net Salary Calculator 2026</h1><p class="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto">Estimate monthly take-home pay from gross salary.</p></div>
 <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-xl space-y-6"><form id="calcForm" onsubmit="return false;" class="space-y-6"><div class="grid sm:grid-cols-2 gap-4"><div><label for="gross" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">Monthly gross salary (MAD)</label><input id="gross" type="number" value="10000" min="0" step="100" class="w-full px-4 py-3 rounded-xl border border-gray-200"></div><div><label for="dependents" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">Dependents (0-6)</label><input id="dependents" type="number" value="0" min="0" max="6" step="1" class="w-full px-4 py-3 rounded-xl border border-gray-200"></div></div><div class="flex flex-wrap gap-3"><button type="button" id="calcBtn" class="px-5 py-3 rounded-xl bg-green-600 text-white font-bold hover:bg-green-700">Calculate</button><button type="button" id="resetBtn" class="px-5 py-3 rounded-xl bg-gray-100 text-gray-700 font-bold hover:bg-gray-200">Reset</button></div></form><div id="result" class="bg-gray-900 text-white rounded-2xl p-6" aria-live="polite"><div class="text-lg">Enter salary and click Calculate.</div></div></div>
-<section class="mt-8 bg-white rounded-2xl p-6 border border-gray-100"><h2 class="text-xl font-bold text-gray-900">Important notes</h2><div class="mt-3 text-sm text-gray-600 space-y-2"><p>This is an estimate using 4.48% employee CNSS capped at 6,000 MAD, 2.26% private-sector employee AMO, the 2026 IR schedule, and a simplified professional-expense deduction. It does not model every allowance or special payroll deduction.</p></div></section><section class="mt-8 bg-green-50 rounded-2xl p-6"><h2 class="text-xl font-bold text-gray-900">More Morocco calculators</h2><div class="grid sm:grid-cols-2 gap-3 mt-4"><a class="mmc-tool-card" href="/ar/countries/morocco.html"><div class="mmc-tool-icon">🇲🇦</div><div><h3 class="font-bold">All Morocco calculators</h3><p>Explore the full Morocco calculator collection.</p></div><span>→</span></a><a class="mmc-tool-card" href="/ar/morocco-salary-calculator"><div class="mmc-tool-icon">💼</div><div><h3 class="font-bold">النسخة العربية</h3><p>View this calculator in Arabic.</p></div><span>→</span></a></div></section></main>
+<section class="mt-8 bg-white rounded-2xl p-6 sm:p-8 border border-gray-100 space-y-8">
+  <div>
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">Understanding Your Moroccan Salary Estimate</h2>
+    <div class="text-gray-700 space-y-4">
+      <p>The <strong>Morocco Net Salary Calculator</strong> helps you estimate your monthly take-home pay by deducting the mandatory social security contributions and income taxes from your gross salary. When negotiating a job offer in Morocco, employers typically quote the <em>gross salary (salaire brut)</em>, but what matters for your daily life is the <em>net salary (salaire net)</em>. This tool bridges that gap by modeling the standard deductions applied to private-sector employees.</p>
+    </div>
+  </div>
+
+  <div>
+    <h3 class="text-xl font-bold text-gray-900 mb-3">Key Payroll Deductions</h3>
+    <div class="text-gray-700 space-y-4">
+      <p>To go from gross to net, the Moroccan payroll system requires three primary deductions. Our calculator handles these automatically based on 2026 rates:</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>CNSS (National Social Security Fund):</strong> This provides retirement and social benefits. The employee share is <strong>4.48%</strong> of the gross salary, but it is capped at a maximum salary base of 6,000 MAD. Therefore, the maximum monthly CNSS deduction for an employee is 268.80 MAD, no matter how high your salary is. <a href="/morocco-cnss-calculator" class="text-green-600 hover:underline">Calculate CNSS specifically here.</a></li>
+        <li><strong>AMO (Mandatory Health Insurance):</strong> This funds the national health system. The private-sector employee contribution rate is <strong>2.26%</strong> of your entire gross salary, with no cap. <a href="/morocco-amo-calculator" class="text-green-600 hover:underline">Calculate AMO here.</a></li>
+        <li><strong>IR (Income Tax - Impôt sur le Revenu):</strong> This is a progressive tax applied to your net taxable income. Before calculating IR, your gross salary is reduced by the CNSS and AMO payments, as well as a standardized deduction for professional expenses (frais professionnels), which is either 35% (for annual gross income up to 78,000 MAD) or 25% (above 78,000 MAD, capped at 35,000 MAD per year). The resulting amount is taxed progressively from 0% up to 37%. <a href="/morocco-ir-calculator" class="text-green-600 hover:underline">Calculate your IR bracket here.</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div>
+    <h3 class="text-xl font-bold text-gray-900 mb-3">How Dependents Affect Your Tax</h3>
+    <div class="text-gray-700 space-y-4">
+      <p>Moroccan tax law provides a direct tax reduction for family dependents (such as a non-working spouse and children). For each dependent, your monthly income tax (IR) is reduced by <strong>50 MAD per month</strong> (600 MAD per year), up to a maximum of 6 dependents (300 MAD per month / 3,600 MAD per year). Entering your dependents in the calculator accurately lowers your estimated tax and increases your final net salary.</p>
+    </div>
+  </div>
+
+  <div>
+    <h3 class="text-xl font-bold text-gray-900 mb-3">Realistic Worked Example</h3>
+    <div class="text-gray-700 space-y-4">
+      <p>Suppose you are offered a gross monthly salary of <strong>10,000 MAD</strong> and you have 0 dependents.</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>CNSS:</strong> The calculation is capped at 6,000 MAD. 6,000 × 4.48% = <strong>268.80 MAD</strong>.</li>
+        <li><strong>AMO:</strong> Calculated on the full amount. 10,000 × 2.26% = <strong>226.00 MAD</strong>.</li>
+        <li><strong>Taxable Base:</strong> After subtracting these and the professional expenses, the progressive IR brackets are applied.</li>
+        <li><strong>Estimated Net Salary:</strong> Your take-home pay will be approximately <strong>8,903.64 MAD</strong> (with estimated IR of 601.56 MAD/month).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bg-gray-50 rounded-xl p-5 border border-gray-200">
+    <h3 class="font-bold text-gray-900 mb-2">Assumptions and Limitations</h3>
+    <p class="text-sm text-gray-600">This calculator provides a streamlined estimate designed for standard private-sector employees. It assumes your entire gross salary is taxable and subject to social contributions. In reality, official payrolls may include non-taxable allowances (like specific transport or meal vouchers) and family allowances paid directly by CNSS, which would change your final take-home pay. Always refer to your official payslip (bulletin de paie) or consult a certified Moroccan accountant for precise financial planning.</p>
+  </div>
+</section><section class="mt-8 bg-green-50 rounded-2xl p-6"><h2 class="text-xl font-bold text-gray-900">More Morocco calculators</h2><div class="grid sm:grid-cols-2 gap-3 mt-4"><a class="mmc-tool-card" href="/ar/countries/morocco.html"><div class="mmc-tool-icon">🇲🇦</div><div><h3 class="font-bold">All Morocco calculators</h3><p>Explore the full Morocco calculator collection.</p></div><span>→</span></a><a class="mmc-tool-card" href="/ar/morocco-salary-calculator"><div class="mmc-tool-icon">💼</div><div><h3 class="font-bold">النسخة العربية</h3><p>View this calculator in Arabic.</p></div><span>→</span></a></div></section></main>
 <footer class="bg-gray-900 text-gray-300 mt-auto pt-12 pb-8"><div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 mb-10"><div><a href="/" class="text-2xl font-black text-white">MyMega<span class="text-green-500">Calculator</span></a><p class="text-gray-400 text-sm mt-3">Free, instant and practical calculators for everyday needs.</p></div><div><h3 class="text-white font-bold mb-4">Categories</h3><a class="block text-sm hover:text-green-400" href="/ar/countries/morocco.html">Morocco calculators</a></div><div><h3 class="text-white font-bold mb-4">Blog</h3><a href="/blog" class="text-gray-400 hover:text-green-400 text-sm">Read calculator guides and tips</a></div></div><div class="max-w-6xl mx-auto px-4 pt-5 border-t border-gray-800 text-xs text-gray-500">© 2026 MyMegaCalculator.com</div></footer>
 <script>
 document.getElementById('mobileMenuBtn').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('hidden'));
