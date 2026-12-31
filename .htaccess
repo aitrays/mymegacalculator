@@ -1,10 +1,8 @@
-# Country language separation
-Redirect 301 /categories/morocco /ar/countries/morocco.html
-Redirect 301 /morocco-salary-calculator /ar/morocco-salary-calculator.html
-Redirect 301 /morocco-ir-calculator /ar/morocco-ir-calculator.html
-Redirect 301 /morocco-cnss-calculator /ar/morocco-cnss-calculator.html
-Redirect 301 /morocco-amo-calculator /ar/morocco-amo-calculator.html
-Redirect 301 /countries/morocco.html /ar/countries/morocco.html
+# Morocco hubs are language-consistent: English under /countries/morocco/,
+# Arabic under /ar/countries/morocco. Do not redirect English calculators to Arabic.
+Redirect 301 /categories/morocco /countries/morocco/
+Redirect 301 /ar/categories/morocco /ar/countries/morocco
+Redirect 301 /countries/morocco.html /countries/morocco/
 # =============================================
 # MyMegaCalculator - Apache .htaccess
 # =============================================
@@ -13,6 +11,10 @@ Redirect 301 /countries/morocco.html /ar/countries/morocco.html
 RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Canonical host: non-www
+RewriteCond %{HTTP_HOST} ^www\.mymegacalculator\.com$ [NC]
+RewriteRule ^(.*)$ https://mymegacalculator.com/$1 [L,R=301]
 
 # Remove trailing slash (except root)
 RewriteCond %{REQUEST_FILENAME} !-d

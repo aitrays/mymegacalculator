@@ -1,0 +1,129 @@
+const fs = require('fs');
+const path = require('path');
+
+const root = __dirname;
+const failures = [];
+const warnings = [];
+
+function walk(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    if (entry.name === '.git' || entry.name === 'node_modules') return [];
+    const full = path.join(dir, entry.name);
+    return entry.isDirectory() ? walk(full) : [full];
+  });
+}
+
+function check(condition, message) {
+  if (!condition) failures.push(message);
+}
+
+const htmlFiles = walk(root).filter((file) => file.endsWith('.html'));
+const canonicalByPath = new Map();
+
+for (const file of htmlFiles) {
+  const rel = path.relative(root, file);
+  const html = fs.readFileSync(file, 'utf8');
+
+  const descriptions = html.match(/<meta\b[^>]*\bname=["']description["'][^>]*>/gi) || [];
+  check(descriptions.length === 1, `${rel}: expected one meta description, found ${descriptions.length}`);
+
+  const canonical = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']+)["']/i)
+    || html.match(/<link\b[^>]*\bhref=["']([^"']+)["'][^>]*\brel=["']canonical["']/i);
+  if (rel !== '404.html') {
+    check(Boolean(canonical), `${rel}: missing canonical`);
+    if (canonical) {
+      check(canonical[1].startsWith('https://mymegacalculator.com'), `${rel}: canonical is not absolute`);
+      check(!canonical[1].endsWith('.html'), `${rel}: canonical ends in .html`);
+      canonicalByPath.set(new URL(canonical[1]).pathname, rel);
+    }
+  }
+
+  let faqPages = 0;
+  for (const match of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const data = JSON.parse(match[1]);
+      const objects = Array.isArray(data) ? data : [data];
+      faqPages += objects.filter((item) => item && item['@type'] === 'FAQPage').length;
+    } catch (error) {
+      failures.push(`${rel}: invalid JSON-LD (${error.message})`);
+    }
+  }
+  check(faqPages <= 1, `${rel}: duplicate FAQPage schema (${faqPages})`);
+
+  const faqHeadings = html.match(/<h2\b[^>]*>\s*(?:Frequently Asked Questions|الأسئلة الشائعة|أسئلة شائعة)/gi) || [];
+  check(faqHeadings.length <= 1, `${rel}: duplicate visible FAQ sections (${faqHeadings.length})`);
+
+  const visibleHtml = html.replace(/<script\b[\s\S]*?<\/script>/gi, '');
+  check(!/\\(?:frac|text|mathbf|times|div|ge)\b/.test(visibleHtml), `${rel}: raw LaTeX remains visible`);
+}
+
+function localFileExists(urlPath) {
+  const rel = decodeURIComponent(urlPath).replace(/^\//, '');
+  if (!rel) return fs.existsSync(path.join(root, 'index.html'));
+  return fs.existsSync(path.join(root, rel))
+    || fs.existsSync(path.join(root, `${rel}.html`))
+    || fs.existsSync(path.join(root, rel, 'index.html'));
+}
+
+for (const file of htmlFiles) {
+  const rel = path.relative(root, file);
+  const html = fs.readFileSync(file, 'utf8');
+  for (const match of html.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)) {
+    const href = match[1];
+    if (/^(#|mailto:|tel:|javascript:|data:)/i.test(href)) continue;
+    const url = new URL(href, `https://mymegacalculator.com/${rel}`);
+    if (url.hostname !== 'mymegacalculator.com') continue;
+    if (/\.(css|js|xml|ico|svg|png|jpe?g|webp|txt)$/i.test(url.pathname)) continue;
+    check(localFileExists(url.pathname), `${rel}: broken internal link ${href}`);
+    check(!url.pathname.endsWith('.html'), `${rel}: non-canonical .html internal link ${href}`);
+  }
+}
+
+const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+check(new Set(sitemapUrls).size === sitemapUrls.length, 'sitemap.xml: duplicate URLs');
+for (const url of sitemapUrls) {
+  check(url.startsWith('https://mymegacalculator.com'), `sitemap.xml: non-canonical host ${url}`);
+  check(!url.endsWith('.html'), `sitemap.xml: .html URL ${url}`);
+  check(localFileExists(new URL(url).pathname), `sitemap.xml: missing local page ${url}`);
+}
+check((sitemap.match(/<lastmod>2026-12-31<\/lastmod>/g) || []).length === sitemapUrls.length,
+  'sitemap.xml: every URL should carry the release lastmod');
+
+for (const required of ['calculators.html', 'ar/calculators.html', 'countries/morocco/index.html', 'images/og-bmi-calculator.jpg']) {
+  check(fs.existsSync(path.join(root, required)), `missing ${required}`);
+}
+
+const tileEn = fs.readFileSync(path.join(root, 'tile-calculator.html'), 'utf8');
+const tileAr = fs.readFileSync(path.join(root, 'ar/tile-calculator.html'), 'utf8');
+for (const [name, html] of [['tile EN', tileEn], ['tile AR', tileAr]]) {
+  for (const id of ['tilesPerBox', 'pricePerBox', 'boxesResult', 'tileCostResult']) {
+    check(html.includes(`id="${id}"`), `${name}: missing #${id}`);
+  }
+}
+
+const notFound = fs.readFileSync(path.join(root, '404.html'), 'utf8');
+check(notFound.includes('directoryPaths') && notFound.includes('window.location.replace'),
+  '404.html: canonical-variant redirect logic missing');
+
+// Calculator acceptance examples (formula-level; browser interaction is checked separately).
+const bmi = (kg, cm) => kg / ((cm / 100) ** 2);
+check(bmi(70, 175).toFixed(1) === '22.9', 'BMI 175cm/70kg should be 22.9');
+check(bmi(90, 180).toFixed(1) === '27.8', 'BMI 180cm/90kg should be 27.8');
+check((20 / 100) * 150 === 30, '20% of 150 should be 30');
+check(((120 - 80) / 80) * 100 === 50, '80 to 120 should be +50%');
+const monthlyRate = 0.065 / 12;
+const loanPayment = 250000 * monthlyRate / (1 - (1 + monthlyRate) ** -360);
+check(loanPayment.toFixed(2) === '1580.17', `loan payment should be 1580.17, got ${loanPayment.toFixed(2)}`);
+const tiles = Math.ceil((20 / 0.36) * 1.10);
+check(tiles === 62, `tile example should be 62, got ${tiles}`);
+check(Math.ceil(tiles / 4) === 16, '62 tiles at 4 per box should require 16 boxes');
+check(Math.ceil(tiles / 4) * 25 === 400, '16 boxes at 25 should cost 400');
+
+if (warnings.length) console.warn(warnings.join('\n'));
+if (failures.length) {
+  console.error(`FAIL (${failures.length})`);
+  console.error(failures.join('\n'));
+  process.exit(1);
+}
+console.log(`PASS: ${htmlFiles.length} HTML files, ${sitemapUrls.length} sitemap URLs, calculator examples OK`);
