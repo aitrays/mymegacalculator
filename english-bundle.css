@@ -35,3 +35,19 @@ input[type="radio"],input[type="checkbox"]{min-height:auto}
 .mmc-slider-dots button.active::after{width:24px;background:#16a34a}
 .mmc-slider-dots button:focus-visible{outline:3px solid #166534;outline-offset:-3px;border-radius:999px}
 @media (prefers-reduced-motion:reduce){.mmc-slider-dots button::after{transition:none}}
+
+/* 2026-12-31 homepage touch targets, Morocco card, country carousel fit */
+.mmc-view-all-categories{min-height:48px;display:inline-flex;align-items:center;padding:0 4px}
+.mmc-category-card{min-height:96px}
+.mmc-view-all-categories:focus-visible,.mmc-category-card:focus-visible,.mmc-country-card:focus-visible{outline:3px solid #166534;outline-offset:3px}
+.mmc-country-card-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:32px}
+.mmc-country-card{display:block;min-height:120px}
+@media(min-width:640px){.mmc-country-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){
+  .mmc-country-card-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+  .mmc-country-card{min-height:148px}
+  .mmc-country-slider{gap:8px}
+  .mmc-country-pill{flex:1 1 0;min-width:0;padding:0 10px;font-size:.95rem}
+  .mmc-country-pill span{display:none}
+}
+@media(max-width:767px){.mmc-country-nav{width:48px!important;height:48px!important;flex-basis:48px!important}}
