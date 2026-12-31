@@ -124,7 +124,7 @@ const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc
     </header>
 
     <!-- Breadcrumb Navigation -->
-    <nav aria-label="breadcrumb" class="bg-white border-b border-gray-100">
+    <nav aria-label="مسار التنقل" class="bg-white border-b border-gray-100">
         <div class="max-w-6xl mx-auto px-4 py-2">
             <ol class="flex items-center gap-2 text-sm text-gray-500" itemscope itemtype="https://schema.org/BreadcrumbList">
                 <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" class="flex items-center">
@@ -243,9 +243,71 @@ const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc
                 </p>
                 <ul class="list-disc list-inside space-y-2 text-sm text-gray-600 bg-gray-50 p-4 rounded-2xl border border-gray-100">
                     <li><strong>الزوج والزوجة:</strong> ترث الزوجة الثمن (1/8) لوجود الفرع الوارث، والربع (1/4) لعدمه. ويرث الزوج الربع (1/4) لوجود الفرع الوارث، والنصف (1/2) لعدمه.</li>
-                    <li><strong>الأبناء والبنات (الفرع الوارث):</strong> للذكر مثل حظ الأنثيين. وتنفرد البنت الواحدة بالنصف، والبنتان فأكثر بالثلثين في حال عدم وجود ابن ذكر يعصبهن.</li>
-                    <li><strong>الأبوان:</strong> للأب السدس (1/6) لوجود فرع وارث ذكر، والسدس زائد الباقي تعصيباً مع الإناث. وللأم السدس لوجود فرع وارث، والثلث لعدمه.</li>
+                    <li><strong>الأبناء والبنات (الفرع الوارث):</strong> للذكر مثل حظ الأنثيين. وتنفرد البنت الواحدة بالنصف (1/2)، والبنتان فأكثر بالثلثين (2/3) في حال عدم وجود ابن ذكر يعصبهن.</li>
+                    <li><strong>الأبوان:</strong> للأب السدس (1/6) لوجود فرع وارث ذكر، والسدس زائد الباقي تعصيباً مع الإناث. وللأم السدس (1/6) لوجود فرع وارث أو جمع من الإخوة، والثلث (1/3) لعدمه.</li>
                 </ul>
+            </section>
+
+            <section class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-sm space-y-4">
+                <h2 class="text-2xl font-bold text-gray-900">الحقوق المتعلقة بالتركة قبل التقسيم</h2>
+                <p class="text-sm sm:text-base leading-relaxed text-gray-600">
+                    قبل إدخال مبلغ التركة في الحاسبة وتقسيمه بين الورثة، ينبغي مراعاة الترتيب الشرعي للحقوق المتعلقة بالمال المتروك:
+                </p>
+                <ol class="list-decimal list-inside space-y-2 text-sm sm:text-base text-gray-600 bg-gray-50 p-5 rounded-2xl border border-gray-100">
+                    <li><strong>نفقات التجهيز والدفن:</strong> تُخصم التكاليف المعتادة بالمعروف قبل أي حق آخر.</li>
+                    <li><strong>سداد الديون:</strong> تُقضى الديون الموثقة والحقوق الثابتة في ذمة المتوفى (مثل القروض، المهر المؤجل، أو الزكاة المستحقة على رأي الجمهور).</li>
+                    <li><strong>تنفيذ الوصية:</strong> تُنفّذ الوصية الشرعية في حدود ثلث الباقي بعد الديون فقط، ولا وصية لوارث إلا إذا أجازها باقي الورثة.</li>
+                    <li><strong>توزيع الميراث:</strong> المبلغ المتبقي بعد ما سبق هو صافي التركة الذي يُقسَّم على الورثة المستحقين وفق الأنصبة الشرعية.</li>
+                </ol>
+            </section>
+
+            <section class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-sm space-y-4">
+                <h2 class="text-2xl font-bold text-gray-900">مثال تطبيقي بالأرقام</h2>
+                <p class="text-sm sm:text-base leading-relaxed text-gray-600">
+                    توفي رجل وترك صافي تركة قدره <strong>240,000</strong> (بعد سداد الديون وتنفيذ الوصية)، والورثة هم: <strong>زوجة، أم، أب، ابن واحد، وبنت واحدة</strong>.
+                </p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-right border border-gray-200 rounded-xl overflow-hidden">
+                        <thead class="bg-gray-100 text-gray-800">
+                            <tr>
+                                <th class="p-3 border-b border-gray-200">الوارث</th>
+                                <th class="p-3 border-b border-gray-200">النصيب الشرعي</th>
+                                <th class="p-3 border-b border-gray-200">المبلغ التقديري</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-700 divide-y divide-gray-100">
+                            <tr><td class="p-3 font-semibold">الزوجة</td><td class="p-3">الثمن (1/8) لوجود فرع وارث</td><td class="p-3 font-bold">30,000</td></tr>
+                            <tr><td class="p-3 font-semibold">الأم</td><td class="p-3">السدس (1/6) لوجود فرع وارث</td><td class="p-3 font-bold">40,000</td></tr>
+                            <tr><td class="p-3 font-semibold">الأب</td><td class="p-3">السدس (1/6) لوجود ابن ذكر</td><td class="p-3 font-bold">40,000</td></tr>
+                            <tr><td class="p-3 font-semibold">الابن</td><td class="p-3">ضعف حصة البنت من الباقي (130,000)</td><td class="p-3 font-bold text-green-700">86,666.67</td></tr>
+                            <tr><td class="p-3 font-semibold">البنت</td><td class="p-3">نصف حصة الابن من الباقي (130,000)</td><td class="p-3 font-bold text-green-700">43,333.33</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-xs sm:text-sm text-gray-500">
+                    التحقق: 30,000 + 40,000 + 40,000 + 86,666.67 + 43,333.33 = 240,000.
+                </p>
+            </section>
+
+            <section class="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-sm space-y-4">
+                <h2 class="text-2xl font-bold text-gray-900">أسئلة شائعة حول حاسبة المواريث</h2>
+                <div class="space-y-3 text-sm sm:text-base">
+                    <details class="bg-gray-50 rounded-xl p-4 border border-gray-100">
+                        <summary class="font-bold text-gray-900 cursor-pointer">متى يتساوى نصيب الأب والأم؟</summary>
+                        <p class="mt-2 text-gray-600">يتساوى نصيبهما في حال وجود ابن ذكر للمتوفى، حيث يرث كل من الأب والأم السدس (1/6) فقط فرضاً، بينما يأخذ الأبناء الباقي تعصيباً.</p>
+                    </details>
+                    <details class="bg-gray-50 rounded-xl p-4 border border-gray-100">
+                        <summary class="font-bold text-gray-900 cursor-pointer">هل تشمل هذه الحاسبة الإخوة والأجداد والعمومة؟</summary>
+                        <p class="mt-2 text-gray-600">لا، تقتصر هذه الأداة على الورثة من الدرجة الأولى (الزوج أو الزوجة، الأب، الأم، الأبناء والبنات). وجود إخوة أو أجداد أو حالات خاصة مثل العول والرد والوصية الواجبة يتطلب عرض المسألة على عالم شرعي أو محكمة الأسرة المختصة.</p>
+                    </details>
+                    <details class="bg-gray-50 rounded-xl p-4 border border-gray-100">
+                        <summary class="font-bold text-gray-900 cursor-pointer">هل الحسابات تتم داخل المتصفح؟</summary>
+                        <p class="mt-2 text-gray-600">نعم، جميع الأرقام التي تدخلها تُعالج محلياً داخل متصفحك ولا يتم إرسالها أو حفظها على أي خادم.</p>
+                    </details>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900">
+                    <strong>تنبيه شرعي وقانوني:</strong> تُقدَّم هذه الحاسبة لغرض التوضيح والتقدير التعليمي فقط، ولا تُغني عن الفتوى الرسمية أو حكم المحكمة الشرعية أو قاضي التوثيق والأسرة المعمول به في بلدك.
+                </div>
             </section>
         </div>
     </main>
