@@ -2,10 +2,20 @@
 
 <html dir="rtl" lang="ar">
 <head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700;800;900&amp;display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700;800;900&amp;display=swap" rel="stylesheet"></noscript>
+<link rel="preload" href="/ar/arabic-bundle.css?v=14" as="style">
+<link rel="stylesheet" href="/ar/arabic-bundle.css?v=14">
+<link rel="preload" href="/ar/a11y-perf-fixes.css?v=2" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/ar/a11y-perf-fixes.css?v=2"></noscript>
   <!-- Resource hints: establish connections early for performance -->
   <link rel="preconnect" href="https://pagead2.googlesyndication.com">
   <link rel="preconnect" href="https://googletagmanager.com">
-  
+
 <!-- Google tag (gtag.js) -->
 <script>
   (function() {
@@ -16,7 +26,7 @@
       window.removeEventListener('scroll', loadGTM);
       window.removeEventListener('mousemove', loadGTM);
       window.removeEventListener('touchstart', loadGTM);
-      
+
       var script = document.createElement('script');
       script.async = true;
       script.src = 'https://www.googletagmanager.com/gtag/js?id=G-9361C89S6C';
@@ -33,8 +43,6 @@
     setTimeout(loadGTM, 10000);
   })();
 </script>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="index, follow" name="robots"/>
 <meta content="#16a34a" name="theme-color"/>
 <title>MyMegaCalculator | حاسبات ومحولات مجانية عبر الإنترنت</title>
@@ -169,21 +177,7 @@
 <link href="https://mymegacalculator.com/ar/" hreflang="ar" rel="alternate"/>
 <link href="https://mymegacalculator.com/" hreflang="x-default" rel="alternate"/>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!--
-  Google Fonts loaded NON-BLOCKING via the preload + onload swap pattern.
-  Reduces critical-path weight by 1 full render-blocking network round-trip.
-  Only 4 key weights (400,700,800,900) instead of 6 — saves ~30% font payload.
-  display=swap ensures text is visible immediately using fallback fonts.
--->
-<link rel="preload"
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700;800;900&display=swap"
-      as="style"
-      onload="this.onload=null;this.rel='stylesheet'">
-<noscript>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700;800;900&display=swap" rel="stylesheet">
-</noscript>
+
 
 <!--
   CRITICAL INLINE CSS — applied before any external stylesheet loads.
@@ -224,18 +218,28 @@
   @media (max-width: 760px) { .mmc-home-slider { min-height: 400px; } }
   /* Images: height:auto prevents aspect-ratio CLS while loading */
   img{height:auto;max-width:100%}
+
+  /* Deferred-a11y reserves: country strip, slider, search (anti-CLS) */
+  @media (max-width:760px){body{padding-top:64px}header.mmc-fixed-header{height:64px}}
+  #mobileMenuBtn{min-width:48px;min-height:48px}
+  .mmc-country-strip{position:static!important;min-height:64px;background:rgba(255,255,255,.97);border-bottom:1px solid #dfe9e3}
+  .mmc-country-inner{display:flex;align-items:center;gap:10px;overflow-x:auto;min-height:64px;max-width:1320px;margin:0 auto;padding:8px 12px;box-sizing:border-box}
+  .mmc-country-strip .mmc-country-label{background:#14532d;color:#fff;min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding-inline:16px;border-radius:14px;font-weight:800;white-space:nowrap}
+  .mmc-country-pill{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px;border:1px solid #e5ebe7;border-radius:14px;background:#fff;color:#1f2937;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+  .mmc-slide:not(.is-active){display:none}
+  .mmc-slider-dots{display:flex;justify-content:center;align-items:center;gap:0;min-height:48px}
+  .mmc-slider-dots button{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;flex:0 0 48px;margin:0!important;padding:0!important;border:0!important;background:transparent!important;position:relative;cursor:pointer}
+  .mmc-slider-dots button::after{content:"";position:absolute;top:50%;left:50%;width:9px;height:9px;border-radius:999px;background:#94a3b8;transform:translate(-50%,-50%)}
+  .mmc-slider-dots button.active::after{width:24px;background:#16a34a}
+  .mmc-slider-dots button:focus-visible{outline:3px solid #166534;outline-offset:-3px;border-radius:999px}
+  .mmc-calculator-search{min-height:96px}
+  .mmc-calculator-search label{display:block;height:28px;line-height:28px;margin-bottom:8px;font-weight:800;color:#111827}
+  .mmc-calculator-search input{width:100%;height:52px;box-sizing:border-box;border:1px solid #d1d5db;border-radius:16px;padding:12px 16px;font-size:16px;background:#fff;color:#111827}
 </style>
 
 
-<!-- Preload main stylesheet — browser fetches it at highest priority -->
-<link rel="stylesheet" href="/ar/arabic-bundle.css?v=13">
 
-<!--
-  Non-critical CSS loaded asynchronously via media="print" trick.
-  Browser loads it without blocking render; onload swaps media to "all".
-  Fallback <noscript> covers JS-disabled environments.
--->
-<link rel="stylesheet" href="/ar/a11y-perf-fixes.css">
+
 
 <!-- AdSense: async, at end of head so meta/CSS take priority -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4399808216500182" crossorigin="anonymous"></script>
@@ -273,7 +277,7 @@
 <div class="flex items-center gap-2 px-3 py-2"><a class="px-2 py-1 rounded-lg bg-gray-100 text-gray-500 text-xs" href="/">EN</a><span class="text-green-600 font-bold px-2 py-1 rounded-lg bg-green-50 text-xs">AR</span></div>
 </div></div></header>
 <div aria-label="حاسبات الدول العربية" class="mmc-country-strip" role="navigation"><div class="mmc-country-inner"><span class="mmc-country-label" aria-hidden="true">🌍 جميع الدول</span><a class="mmc-country-pill" href="/ar/countries/morocco" aria-label="حاسبات المغرب">🇲🇦 المغرب</a><a class="mmc-country-pill" href="/ar/countries/saudi-arabia" aria-label="حاسبات السعودية">🇸🇦 السعودية</a><a class="mmc-country-pill" href="/ar/countries/uae" aria-label="حاسبات الإمارات">🇦🇪 الإمارات</a><a class="mmc-country-pill" href="/ar/countries/bahrain" aria-label="حاسبات البحرين">🇧🇭 البحرين</a><a class="mmc-country-pill" href="/ar/countries/oman" aria-label="حاسبات عُمان">🇴🇲 عُمان</a></div></div>
-</div>
+<main class="w-full">
 <!-- Arabic homepage slider -->
 <section class="mmc-home-slider" aria-label="أبرز أدوات MyMegaCalculator" aria-roledescription="عرض شرائح"><div class="mmc-slider-track">
 <article class="mmc-slide is-active" aria-label="الشريحة 1: أدوات يومية" aria-hidden="false"><div><span class="mmc-slide-badge">🧮 أدوات يومية</span><h1>حاسبات مجانية، واضحة وسريعة</h1><p>احسب النسب والقروض والعمر والصحة والمساحات والتحويلات من مكان واحد.</p><a href="/ar/percentage-calculator" aria-label="افتح حاسبة النسبة المئوية">ابدأ الحساب الآن ←</a></div><div class="mmc-slide-art" aria-hidden="true">%</div></article>
@@ -292,7 +296,7 @@
 <section class="mmc-v14-hero mmc-v14-home-showcase"><div class="mmc-v14-hero-inner"><div><h2>حاسبات مجانية لكل ما تحتاجه</h2><p>اختر نوع الحاسبة أو انتقل مباشرة إلى الأداة التي تحتاجها. الحسابات سريعة، واضحة، ومصممة للاستخدام اليومي.</p></div></div></section>
 <section class="mmc-v14-layout"><div class="mmc-v14-content"><div class="mmc-v14-grid"><a class="mmc-v14-card" href="/ar/tile-calculator"><span class="mmc-v14-card-icon">📐</span><h2>حاسبة البلاط</h2><p>احسب كمية البلاط المطلوبة مع هامش الهدر.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/square-footage-calculator"><span class="mmc-v14-card-icon">📏</span><h2>حاسبة المساحة بالقدم المربع</h2><p>احسب مساحة الأسطح بسرعة للمشاريع المنزلية.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/paint-calculator"><span class="mmc-v14-card-icon">🎨</span><h2>حاسبة الدهان</h2><p>قدّر كمية الطلاء اللازمة للجدران والأسقف.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/bmi-calculator"><span class="mmc-v14-card-icon">❤️</span><h2>حاسبة كتلة الجسم BMI</h2><p>احسب مؤشر كتلة الجسم مع تفسير مبسط.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/calorie-calculator"><span class="mmc-v14-card-icon">🔥</span><h2>حاسبة السعرات الحرارية</h2><p>قدّر احتياجك اليومي من السعرات.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/age-calculator"><span class="mmc-v14-card-icon">📅</span><h2>حاسبة العمر</h2><p>احسب العمر بدقة بالأيام والأشهر والسنوات.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/loan-calculator"><span class="mmc-v14-card-icon">💳</span><h2>حاسبة القروض</h2><p>احسب القسط الشهري وإجمالي الفائدة.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/percentage-calculator"><span class="mmc-v14-card-icon">%</span><h2>حاسبة النسبة المئوية</h2><p>احسب الزيادات والنقصان والنسب بسهولة.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/weight-converter"><span class="mmc-v14-card-icon">⚖️</span><h2>محول الوزن</h2><p>حوّل بين الكيلوغرام والرطل والوحدات الشائعة.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/feet-and-inches-calculator"><span class="mmc-v14-card-icon">📏</span><h2>محول القدم والبوصة</h2><p>حوّل القياسات بين القدم والبوصة والسنتيمتر.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a></div></div></section>
 <div class="mmc-v14-old-home-grid" style="display:none"> <!-- الحاسبات Grid Section -->
-<main class="max-w-6xl mx-auto px-4 py-8 w-full">
+<div class="max-w-6xl mx-auto px-4 py-8 w-full">
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 <!-- Calculator Card 1 -->
 <a class="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-200 transition p-6 flex flex-col justify-between group block" href="/ar/tile-calculator">
@@ -425,7 +429,7 @@
 </div>
 </a>
 </div>
-</main>
+</div>
 <!-- About / Content Section -->
 <section class="bg-white border-t border-gray-100 py-16 px-4">
 <div class="max-w-4xl mx-auto space-y-8">
@@ -520,6 +524,7 @@
 </div>
 </div>
 </section>
+</main>
 <!-- MODERN PREMIUM FOOTER -->
 <footer class="mmc-footer" dir="rtl"><div class="mmc-footer-inner"><div class="mmc-footer-brand"><a class="mmc-footer-logo" href="/ar/">MyMega<span>Calculator</span></a><p>حاسبات عربية مجانية وسهلة الاستخدام لفهم الأرقام وإنجاز الحسابات اليومية بسرعة ووضوح.</p><div class="mmc-footer-trust">🔒 تتم الحسابات داخل المتصفح ولا نطلب تخزين مدخلات الحاسبات.</div></div><div><h3>الحاسبات</h3><a href="/ar/percentage-calculator">النسبة المئوية</a><a href="/ar/loan-calculator">القروض</a><a href="/ar/age-calculator">العمر</a><a href="/ar/bmi-calculator">كتلة الجسم BMI</a><a href="/ar/weight-converter">تحويل الوزن</a><a href="/ar/square-footage-calculator">المساحة</a></div><div><h3>المحتوى</h3><a href="/ar/categories/">التصنيفات</a><a href="/ar/blog">المدونة العربية</a><a href="/ar/about-us">من نحن</a><a href="/ar/author-alex-morgan">المؤلف</a><a href="/ar/privacy-policy">سياسة الخصوصية</a><a href="/ar/cookie-policy">سياسة ملفات الارتباط</a><a href="/ar/terms-of-service">شروط الخدمة</a><a href="/ar/contact">اتصل بنا</a></div></div><div class="mmc-footer-bottom">© 2026 MyMegaCalculator.com — جميع الحقوق محفوظة.</div></footer>
 <script>
