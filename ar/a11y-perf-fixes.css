@@ -490,3 +490,8 @@ img {
   max-width: 250px !important;
   width: 100% !important;
 }
+
+/* Keep standalone patch in sync with arabic-bundle.css */
+.mmc-country-strip .mmc-country-label{background:#14532d!important;color:#fff!important;min-height:48px}
+.mmc-footer a{min-height:48px}
+main p a,main li a{text-decoration:underline;text-underline-offset:3px}

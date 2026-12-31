@@ -235,3 +235,10 @@ img {
   max-width: 250px !important;
   width: 100% !important;
 }
+
+/* Keep standalone patch in sync with english-bundle.css */
+.mmc-footer-heading{font-size:.875rem!important;line-height:1.25rem!important;margin-top:0!important}
+header nav a,#mobileMenu a{min-height:48px}
+.mmc-country-nav{width:48px!important;height:48px!important;flex-basis:48px!important}
+footer li a{min-height:48px;display:inline-flex;align-items:center}
+main p a,main li a{text-decoration:underline;text-underline-offset:3px}

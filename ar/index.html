@@ -228,32 +228,24 @@
 
 
 <!-- Preload main stylesheet — browser fetches it at highest priority -->
-<link rel="stylesheet"
-      href="/ar/arabic-bundle.css?v=12"
-      media="print"
-      onload="this.media='all'">
-<noscript><link rel="stylesheet" href="/ar/arabic-bundle.css?v=12"></noscript>
+<link rel="stylesheet" href="/ar/arabic-bundle.css?v=13">
 
 <!--
   Non-critical CSS loaded asynchronously via media="print" trick.
   Browser loads it without blocking render; onload swaps media to "all".
   Fallback <noscript> covers JS-disabled environments.
 -->
-<link rel="stylesheet"
-      href="/ar/a11y-perf-fixes.css"
-      media="print"
-      onload="this.media='all'">
-<noscript><link rel="stylesheet" href="/ar/a11y-perf-fixes.css"></noscript>
+<link rel="stylesheet" href="/ar/a11y-perf-fixes.css">
 
 <!-- AdSense: async, at end of head so meta/CSS take priority -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4399808216500182" crossorigin="anonymous"></script>
 
-<meta name="description" content="Free online calculator: MyMegaCalculator | حاسبات ومحولات مجانية عبر الإنترنت">
 
-<meta property="og:title" content="MyMegaCalculator | حاسبات ومحولات مجانية عبر الإنترنت">
-<meta property="og:description" content="Free online calculator: MyMegaCalculator | حاسبات ومحولات مجانية عبر الإنترنت">
-<meta property="og:url" content="https://mymegacalculator.com/ar/">
-<meta property="og:type" content="website">
+
+
+
+
+
 
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <link rel="alternate icon" href="/favicon.ico">
@@ -268,41 +260,42 @@
 <div class="w-10 h-10 bg-gradient-to-tr from-green-600 to-emerald-400 rounded-xl flex items-center justify-center text-white shadow-md shadow-green-200 group-hover:scale-105 transition-transform" aria-hidden="true"><svg class="w-6 h-6" width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></div>
 <span class="text-2xl font-black tracking-tight text-gray-900">MyMega<span class="text-green-600">Calculator</span></span></a>
 <nav class="hidden md:flex gap-6 text-sm font-semibold text-gray-600 items-center">
-<a class="hover:text-green-600 transition" href="/ar/">الحاسبات</a>
-<a class="hover:text-green-600 transition" href="/ar/categories/index.html">التصنيفات</a>
-<details class="mmc-country-picker"><summary>🌐 الدول</summary><div class="mmc-country-menu"><div class="mmc-country-label">الحاسبات حسب الدولة</div><a href="/ar/countries/index.html">🌍 اختر الدولة</a><a href="/ar/countries/morocco.html">🇲🇦 المغرب</a><a href="/ar/countries/saudi-arabia.html">🇸🇦 السعودية</a><a href="/ar/countries/uae.html">🇦🇪 الإمارات</a><a href="/ar/countries/bahrain.html">🇧🇭 البحرين</a><a href="/ar/countries/oman.html">🇴🇲 عُمان</a></div></details>
-<a class="hover:text-green-600 transition" href="/ar/blog.html">المدونة</a>
+<a class="hover:text-green-600 transition" href="/ar/calculators">الحاسبات</a>
+<a class="hover:text-green-600 transition" href="/ar/categories/">التصنيفات</a>
+<details class="mmc-country-picker"><summary>🌐 الدول</summary><div class="mmc-country-menu"><div class="mmc-country-label">الحاسبات حسب الدولة</div><a href="/ar/countries/">🌍 اختر الدولة</a><a href="/ar/countries/morocco">🇲🇦 المغرب</a><a href="/ar/countries/saudi-arabia">🇸🇦 السعودية</a><a href="/ar/countries/uae">🇦🇪 الإمارات</a><a href="/ar/countries/bahrain">🇧🇭 البحرين</a><a href="/ar/countries/oman">🇴🇲 عُمان</a></div></details>
+<a class="hover:text-green-600 transition" href="/ar/blog">المدونة</a>
 <div class="flex items-center gap-2 text-xs"><a class="px-2 py-1 rounded-lg bg-gray-100 text-gray-500 hover:bg-green-100 hover:text-green-600 transition" href="/">EN</a><span class="text-green-600 font-bold px-2 py-1 rounded-lg bg-green-50">AR</span></div>
 </nav>
 <button aria-label="تبديل القائمة" aria-controls="mobileMenu" aria-expanded="false" class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition" id="mobileMenuBtn"><svg class="w-6 h-6 text-gray-700" width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button>
 </div>
 <div class="hidden md:hidden border-t border-gray-100 bg-white" id="mobileMenu"><div class="px-4 py-3 space-y-2">
-<a class="block px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-600 font-semibold text-sm" href="/ar/">الحاسبات</a><a class="block px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-600 font-semibold text-sm" href="/ar/categories/index.html">التصنيفات</a><a class="block px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-600 font-semibold text-sm" href="/ar/blog.html">المدونة</a><a class="block px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-600 font-semibold text-sm" href="/ar/countries/index.html">🌍 الدول</a>
+<a class="block px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-600 font-semibold text-sm" href="/ar/calculators">الحاسبات</a><a class="block px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-600 font-semibold text-sm" href="/ar/categories/">التصنيفات</a><a class="block px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-600 font-semibold text-sm" href="/ar/blog">المدونة</a><a class="block px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-600 font-semibold text-sm" href="/ar/countries/">🌍 الدول</a>
 <div class="flex items-center gap-2 px-3 py-2"><a class="px-2 py-1 rounded-lg bg-gray-100 text-gray-500 text-xs" href="/">EN</a><span class="text-green-600 font-bold px-2 py-1 rounded-lg bg-green-50 text-xs">AR</span></div>
 </div></div></header>
-<div aria-label="حاسبات الدول العربية" class="mmc-country-strip" role="navigation"><div class="mmc-country-inner"><span class="mmc-country-label" aria-hidden="true">🌍 جميع الدول</span><a class="mmc-country-pill" href="/ar/countries/morocco.html" aria-label="حاسبات المغرب">🇲🇦 المغرب</a><a class="mmc-country-pill" href="/ar/countries/saudi-arabia.html" aria-label="حاسبات السعودية">🇸🇦 السعودية</a><a class="mmc-country-pill" href="/ar/countries/uae.html" aria-label="حاسبات الإمارات">🇦🇪 الإمارات</a><a class="mmc-country-pill" href="/ar/countries/bahrain.html" aria-label="حاسبات البحرين">🇧🇭 البحرين</a><a class="mmc-country-pill" href="/ar/countries/oman.html" aria-label="حاسبات عُمان">🇴🇲 عُمان</a></div></div>
+<div aria-label="حاسبات الدول العربية" class="mmc-country-strip" role="navigation"><div class="mmc-country-inner"><span class="mmc-country-label" aria-hidden="true">🌍 جميع الدول</span><a class="mmc-country-pill" href="/ar/countries/morocco" aria-label="حاسبات المغرب">🇲🇦 المغرب</a><a class="mmc-country-pill" href="/ar/countries/saudi-arabia" aria-label="حاسبات السعودية">🇸🇦 السعودية</a><a class="mmc-country-pill" href="/ar/countries/uae" aria-label="حاسبات الإمارات">🇦🇪 الإمارات</a><a class="mmc-country-pill" href="/ar/countries/bahrain" aria-label="حاسبات البحرين">🇧🇭 البحرين</a><a class="mmc-country-pill" href="/ar/countries/oman" aria-label="حاسبات عُمان">🇴🇲 عُمان</a></div></div>
 </div>
 <!-- Arabic homepage slider -->
 <section class="mmc-home-slider" aria-label="أبرز أدوات MyMegaCalculator" aria-roledescription="عرض شرائح"><div class="mmc-slider-track">
-<article class="mmc-slide is-active" aria-label="الشريحة 1: أدوات يومية" aria-hidden="false"><div><span class="mmc-slide-badge">🧮 أدوات يومية</span><h1>حاسبات مجانية، واضحة وسريعة</h1><p>احسب النسب والقروض والعمر والصحة والمساحات والتحويلات من مكان واحد.</p><a href="/ar/percentage-calculator.html" aria-label="افتح حاسبة النسبة المئوية">ابدأ الحساب الآن ←</a></div><div class="mmc-slide-art" aria-hidden="true">%</div></article>
-<article class="mmc-slide" aria-label="الشريحة 2: حاسبات محلية" aria-hidden="true"><div><span class="mmc-slide-badge">🌍 حاسبات محلية</span><h2>اختر الدولة وشوف الحاسبات المناسبة</h2><p>الوصول السريع إلى الأدوات المرتبطة بالمغرب والسعودية والإمارات وقطر والبحرين وعُمان.</p><a href="/ar/countries/index.html" aria-label="تصفح الحاسبات حسب الدولة">تصفح الدول ←</a></div><div class="mmc-slide-art" aria-hidden="true">🌍</div></article>
-<article class="mmc-slide" aria-label="الشريحة 3: أدلة عربية" aria-hidden="true"><div><span class="mmc-slide-badge">📚 أدلة عربية</span><h2>شرح ومحتوى يساعدك تفهم النتيجة</h2><p>كل حاسبة مصممة لتعرض طريقة الاستخدام والأمثلة والملاحظات المهمة بشكل بسيط.</p><a href="/ar/blog.html" aria-label="تصفح المدونة العربية">تصفح المدونة ←</a></div><div class="mmc-slide-art" aria-hidden="true">📖</div></article>
+<article class="mmc-slide is-active" aria-label="الشريحة 1: أدوات يومية" aria-hidden="false"><div><span class="mmc-slide-badge">🧮 أدوات يومية</span><h1>حاسبات مجانية، واضحة وسريعة</h1><p>احسب النسب والقروض والعمر والصحة والمساحات والتحويلات من مكان واحد.</p><a href="/ar/percentage-calculator" aria-label="افتح حاسبة النسبة المئوية">ابدأ الحساب الآن ←</a></div><div class="mmc-slide-art" aria-hidden="true">%</div></article>
+<article class="mmc-slide" aria-label="الشريحة 2: حاسبات محلية" aria-hidden="true"><div><span class="mmc-slide-badge">🌍 حاسبات محلية</span><h2>اختر الدولة وشوف الحاسبات المناسبة</h2><p>الوصول السريع إلى الأدوات المرتبطة بالمغرب والسعودية والإمارات وقطر والبحرين وعُمان.</p><a href="/ar/countries/" aria-label="تصفح الحاسبات حسب الدولة">تصفح الدول ←</a></div><div class="mmc-slide-art" aria-hidden="true">🌍</div></article>
+<article class="mmc-slide" aria-label="الشريحة 3: أدلة عربية" aria-hidden="true"><div><span class="mmc-slide-badge">📚 أدلة عربية</span><h2>شرح ومحتوى يساعدك تفهم النتيجة</h2><p>كل حاسبة مصممة لتعرض طريقة الاستخدام والأمثلة والملاحظات المهمة بشكل بسيط.</p><a href="/ar/blog" aria-label="تصفح المدونة العربية">تصفح المدونة ←</a></div><div class="mmc-slide-art" aria-hidden="true">📖</div></article>
 </div><div class="mmc-slider-dots" role="tablist"><button class="active" aria-label="عرض الشريحة 1" role="tab" aria-selected="true"></button><button aria-label="عرض الشريحة 2" role="tab" aria-selected="false"></button><button aria-label="عرض الشريحة 3" role="tab" aria-selected="false"></button></div></section>
+<section class="max-w-6xl mx-auto px-4 pt-6" aria-label="بحث الحاسبات"><form class="mmc-calculator-search" action="/ar/calculators" method="get" role="search"><label for="homeCalculatorSearch">ابحث عن حاسبة</label><input id="homeCalculatorSearch" name="q" type="search" placeholder="جرّب: BMI، قرض، بلاط، المغرب" autocomplete="off"></form></section>
 <!-- Category navigation -->
 <section aria-labelledby="category-heading" class="max-w-6xl mx-auto px-4 pt-2 pb-8 mmc-v14-home-category" style="display:none">
 <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-5">
 <div><h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900" id="category-heading">تصفح حسب التصنيف</h2><p class="text-gray-600 text-sm mt-1">اختر نوع الحاسبة للوصول بسرعة إلى الأدوات المرتبطة.</p></div>
 
 </div>
-<div><h2>المال والتمويل</h2><p>حاسبات القروض والنسب والحسابات المالية.</p></div><span class="mmc-category-arrow">←</span></a><a class="mmc-category-card" href="/ar/categories/health.html"><div class="mmc-category-icon">❤️</div><div><h2>الصحة واللياقة</h2><p>حاسبات مؤشر كتلة الجسم والسعرات وغيرها.</p></div><span class="mmc-category-arrow">←</span></a><a class="mmc-category-card" href="/ar/categories/date-age.html"><div class="mmc-category-icon">📅</div><div><h2>العمر والتاريخ</h2><p>أدوات دقيقة لحساب العمر والتواريخ.</p></div><span class="mmc-category-arrow">←</span></a><a class="mmc-category-card" href="/ar/categories/math.html"><div class="mmc-category-icon">➗</div><div><h2>الرياضيات</h2><p>حاسبات سريعة للنسب والحسابات اليومية.</p></div><span class="mmc-category-arrow">←</span></a><a class="mmc-category-card" href="/ar/categories/home-construction.html"><div class="mmc-category-icon">🏠</div><div><h2>المنزل والبناء</h2><p>حاسبات المساحة والدهان والبلاط والقياسات.</p></div><span class="mmc-category-arrow">←</span></a><a class="mmc-category-card" href="/ar/categories/conversions.html"><div class="mmc-category-icon">🔄</div><div><h2>تحويل الوحدات</h2><p>أدوات لتحويل الأوزان والقياسات.</p></div><span class="mmc-category-arrow">←</span></a></div>
+<div><h2>المال والتمويل</h2><p>حاسبات القروض والنسب والحسابات المالية.</p></div><span class="mmc-category-arrow">←</span></a><a class="mmc-category-card" href="/ar/categories/health"><div class="mmc-category-icon">❤️</div><div><h2>الصحة واللياقة</h2><p>حاسبات مؤشر كتلة الجسم والسعرات وغيرها.</p></div><span class="mmc-category-arrow">←</span></a><a class="mmc-category-card" href="/ar/categories/date-age"><div class="mmc-category-icon">📅</div><div><h2>العمر والتاريخ</h2><p>أدوات دقيقة لحساب العمر والتواريخ.</p></div><span class="mmc-category-arrow">←</span></a><a class="mmc-category-card" href="/ar/categories/math"><div class="mmc-category-icon">➗</div><div><h2>الرياضيات</h2><p>حاسبات سريعة للنسب والحسابات اليومية.</p></div><span class="mmc-category-arrow">←</span></a><a class="mmc-category-card" href="/ar/categories/home-construction"><div class="mmc-category-icon">🏠</div><div><h2>المنزل والبناء</h2><p>حاسبات المساحة والدهان والبلاط والقياسات.</p></div><span class="mmc-category-arrow">←</span></a><a class="mmc-category-card" href="/ar/categories/conversions"><div class="mmc-category-icon">🔄</div><div><h2>تحويل الوحدات</h2><p>أدوات لتحويل الأوزان والقياسات.</p></div><span class="mmc-category-arrow">←</span></a></div>
 </section>
 <section class="mmc-v14-hero mmc-v14-home-showcase"><div class="mmc-v14-hero-inner"><div><h2>حاسبات مجانية لكل ما تحتاجه</h2><p>اختر نوع الحاسبة أو انتقل مباشرة إلى الأداة التي تحتاجها. الحسابات سريعة، واضحة، ومصممة للاستخدام اليومي.</p></div></div></section>
-<section class="mmc-v14-layout"><div class="mmc-v14-content"><div class="mmc-v14-grid"><a class="mmc-v14-card" href="/ar/tile-calculator.html"><span class="mmc-v14-card-icon">📐</span><h2>حاسبة البلاط</h2><p>احسب كمية البلاط المطلوبة مع هامش الهدر.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/square-footage-calculator.html"><span class="mmc-v14-card-icon">📏</span><h2>حاسبة المساحة بالقدم المربع</h2><p>احسب مساحة الأسطح بسرعة للمشاريع المنزلية.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/paint-calculator.html"><span class="mmc-v14-card-icon">🎨</span><h2>حاسبة الدهان</h2><p>قدّر كمية الطلاء اللازمة للجدران والأسقف.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/bmi-calculator.html"><span class="mmc-v14-card-icon">❤️</span><h2>حاسبة كتلة الجسم BMI</h2><p>احسب مؤشر كتلة الجسم مع تفسير مبسط.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/calorie-calculator.html"><span class="mmc-v14-card-icon">🔥</span><h2>حاسبة السعرات الحرارية</h2><p>قدّر احتياجك اليومي من السعرات.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/age-calculator.html"><span class="mmc-v14-card-icon">📅</span><h2>حاسبة العمر</h2><p>احسب العمر بدقة بالأيام والأشهر والسنوات.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/loan-calculator.html"><span class="mmc-v14-card-icon">💳</span><h2>حاسبة القروض</h2><p>احسب القسط الشهري وإجمالي الفائدة.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/percentage-calculator.html"><span class="mmc-v14-card-icon">%</span><h2>حاسبة النسبة المئوية</h2><p>احسب الزيادات والنقصان والنسب بسهولة.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/weight-converter.html"><span class="mmc-v14-card-icon">⚖️</span><h2>محول الوزن</h2><p>حوّل بين الكيلوغرام والرطل والوحدات الشائعة.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/feet-and-inches-calculator.html"><span class="mmc-v14-card-icon">📏</span><h2>محول القدم والبوصة</h2><p>حوّل القياسات بين القدم والبوصة والسنتيمتر.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a></div></div></section>
+<section class="mmc-v14-layout"><div class="mmc-v14-content"><div class="mmc-v14-grid"><a class="mmc-v14-card" href="/ar/tile-calculator"><span class="mmc-v14-card-icon">📐</span><h2>حاسبة البلاط</h2><p>احسب كمية البلاط المطلوبة مع هامش الهدر.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/square-footage-calculator"><span class="mmc-v14-card-icon">📏</span><h2>حاسبة المساحة بالقدم المربع</h2><p>احسب مساحة الأسطح بسرعة للمشاريع المنزلية.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/paint-calculator"><span class="mmc-v14-card-icon">🎨</span><h2>حاسبة الدهان</h2><p>قدّر كمية الطلاء اللازمة للجدران والأسقف.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/bmi-calculator"><span class="mmc-v14-card-icon">❤️</span><h2>حاسبة كتلة الجسم BMI</h2><p>احسب مؤشر كتلة الجسم مع تفسير مبسط.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/calorie-calculator"><span class="mmc-v14-card-icon">🔥</span><h2>حاسبة السعرات الحرارية</h2><p>قدّر احتياجك اليومي من السعرات.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/age-calculator"><span class="mmc-v14-card-icon">📅</span><h2>حاسبة العمر</h2><p>احسب العمر بدقة بالأيام والأشهر والسنوات.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/loan-calculator"><span class="mmc-v14-card-icon">💳</span><h2>حاسبة القروض</h2><p>احسب القسط الشهري وإجمالي الفائدة.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/percentage-calculator"><span class="mmc-v14-card-icon">%</span><h2>حاسبة النسبة المئوية</h2><p>احسب الزيادات والنقصان والنسب بسهولة.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/weight-converter"><span class="mmc-v14-card-icon">⚖️</span><h2>محول الوزن</h2><p>حوّل بين الكيلوغرام والرطل والوحدات الشائعة.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a><a class="mmc-v14-card" href="/ar/feet-and-inches-calculator"><span class="mmc-v14-card-icon">📏</span><h2>محول القدم والبوصة</h2><p>حوّل القياسات بين القدم والبوصة والسنتيمتر.</p><span class="mmc-v14-card-action">ابدأ الحساب ←</span></a></div></div></section>
 <div class="mmc-v14-old-home-grid" style="display:none"> <!-- الحاسبات Grid Section -->
 <main class="max-w-6xl mx-auto px-4 py-8 w-full">
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 <!-- Calculator Card 1 -->
-<a class="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-200 transition p-6 flex flex-col justify-between group block" href="/ar/tile-calculator.html">
+<a class="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-200 transition p-6 flex flex-col justify-between group block" href="/ar/tile-calculator">
 <div class="space-y-3">
 <div class="w-12 h-12 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center font-bold text-xl group-hover:bg-green-600 group-hover:text-white transition">📐</div>
 <h2 class="text-xl font-bold text-gray-900 group-hover:text-green-600 transition">حاسبة البلاط</h2>
@@ -315,7 +308,7 @@
 </div>
 </a>
 <!-- Calculator Card 2 -->
-<a class="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-200 transition p-6 flex flex-col justify-between group block" href="/ar/square-footage-calculator.html">
+<a class="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-200 transition p-6 flex flex-col justify-between group block" href="/ar/square-footage-calculator">
 <div class="space-y-3">
 <div class="w-12 h-12 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center font-bold text-xl group-hover:bg-green-600 group-hover:text-white transition">📏</div>
 <h2 class="text-xl font-bold text-gray-900 group-hover:text-green-600 transition">حاسبة المساحة بالقدم المربع</h2>
@@ -328,7 +321,7 @@
 </div>
 </a>
 <!-- Calculator Card 3: Paint Calculator -->
-<a class="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-200 transition p-6 flex flex-col justify-between group block" href="/ar/paint-calculator.html">
+<a class="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-200 transition p-6 flex flex-col justify-between group block" href="/ar/paint-calculator">
 <div class="space-y-3">
 <div class="w-12 h-12 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center font-bold text-xl group-hover:bg-green-600 group-hover:text-white transition">🎨</div>
 <h2 class="text-xl font-bold text-gray-900 group-hover:text-green-600 transition">حاسبة كمية الدهان والصباغة</h2>
@@ -341,7 +334,7 @@
 </div>
 </a>
 <!-- Calculator Card 4: BMI Calculator -->
-<a class="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-200 transition p-6 flex flex-col justify-between group block" href="/ar/bmi-calculator.html">
+<a class="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-200 transition p-6 flex flex-col justify-between group block" href="/ar/bmi-calculator">
 <div class="space-y-3">
 <div class="w-12 h-12 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center font-bold text-xl group-hover:bg-green-600 group-hover:text-white transition">⚖️</div>
 <h2 class="text-xl font-bold text-gray-900 group-hover:text-green-600 transition">حاسبة مؤشر كتلة الجسم (BMI)</h2>
@@ -354,7 +347,7 @@
 </div>
 </a>
 <!-- Calculator Card 5: Calorie Calculator -->
-<a class="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-200 transition p-6 flex flex-col justify-between group block" href="/ar/calorie-calculator.html">
+<a class="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-200 transition p-6 flex flex-col justify-between group block" href="/ar/calorie-calculator">
 <div class="space-y-3">
 <div class="w-12 h-12 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center font-bold text-xl group-hover:bg-green-600 group-hover:text-white transition">🔥</div>
 <h2 class="text-xl font-bold text-gray-900 group-hover:text-green-600 transition">حاسبة السعرات الحرارية و TDEE</h2>
@@ -367,7 +360,7 @@
 </div>
 </a>
 <!-- Calculator Card 6: Age Calculator -->
-<a class="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-200 transition p-6 flex flex-col justify-between group block" href="/ar/age-calculator.html">
+<a class="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-200 transition p-6 flex flex-col justify-between group block" href="/ar/age-calculator">
 <div class="space-y-3">
 <div class="w-12 h-12 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center font-bold text-xl group-hover:bg-green-600 group-hover:text-white transition">🎂</div>
 <h2 class="text-xl font-bold text-gray-900 group-hover:text-green-600 transition">حاسبة العمر الدقيقة</h2>
@@ -380,7 +373,7 @@
 </div>
 </a>
 <!-- Calculator Card 7: Loan Calculator -->
-<a class="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-200 transition p-6 flex flex-col justify-between group block" href="/ar/loan-calculator.html">
+<a class="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-200 transition p-6 flex flex-col justify-between group block" href="/ar/loan-calculator">
 <div class="space-y-3">
 <div class="w-12 h-12 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center font-bold text-xl group-hover:bg-green-600 group-hover:text-white transition">💳</div>
 <h2 class="text-xl font-bold text-gray-900 group-hover:text-green-600 transition">حاسبة القروض والتمويل العقاري</h2>
@@ -393,7 +386,7 @@
 </div>
 </a>
 <!-- Calculator Card 8: Percentage Calculator -->
-<a class="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-200 transition p-6 flex flex-col justify-between group block" href="/ar/percentage-calculator.html">
+<a class="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-200 transition p-6 flex flex-col justify-between group block" href="/ar/percentage-calculator">
 <div class="space-y-3">
 <div class="w-12 h-12 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center font-bold text-xl group-hover:bg-green-600 group-hover:text-white transition">📊</div>
 <h2 class="text-xl font-bold text-gray-900 group-hover:text-green-600 transition">حاسبة النسبة المئوية</h2>
@@ -406,7 +399,7 @@
 </div>
 </a>
 <!-- Calculator Card 9: Weight Converter -->
-<a class="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-200 transition p-6 flex flex-col justify-between group block" href="/ar/weight-converter.html">
+<a class="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-200 transition p-6 flex flex-col justify-between group block" href="/ar/weight-converter">
 <div class="space-y-3">
 <div class="w-12 h-12 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center font-bold text-xl group-hover:bg-green-600 group-hover:text-white transition">⚖️</div>
 <h2 class="text-xl font-bold text-gray-900 group-hover:text-green-600 transition">محول الوزن</h2>
@@ -419,7 +412,7 @@
 </div>
 </a>
 <!-- Calculator Card 10: Feet & Inches Calculator -->
-<a class="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-200 transition p-6 flex flex-col justify-between group block" href="/ar/feet-and-inches-calculator.html">
+<a class="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-green-200 transition p-6 flex flex-col justify-between group block" href="/ar/feet-and-inches-calculator">
 <div class="space-y-3">
 <div class="w-12 h-12 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center font-bold text-xl group-hover:bg-green-600 group-hover:text-white transition">📐</div>
 <h2 class="text-xl font-bold text-gray-900 group-hover:text-green-600 transition">القدم والبوصة إلى السنتيمتر</h2>
@@ -444,11 +437,11 @@
 <p>تم بناء MyMegaCalculator بهدف واحد: تقديم <strong>أدوات حسابية بسيطة وموثوقة وخاصة</strong> يمكن لأي شخص استخدامها دون عناء. سواء كنت تخطط لتجديد المنزل، أو حساب مؤشر كتلة جسمك وأهداف التغذية، أو احتساب أقساط القروض، تقدم حاسباتنا نتائج دقيقة في ثوانٍ.</p>
 <p>على عكس العديد من الأدوات عبر الإنترنت، <strong>نحن لا نطلب بريدك الإلكتروني أو رقم هاتفك أو أي معلومات شخصية</strong>. جميع الحسابات تتم مباشرة داخل متصفح الويب الخاص بك باستخدام JavaScript. مدخلاتك لا تغادر جهازك أبداً، مما يضمن الخصوصية والأمان الكاملين.</p>
 <h3 class="text-lg font-bold text-gray-900 pt-2">مبرمجة يدوياً لضمان الدقة</h3>
-<p>تتم إدارة كل حاسبة على هذا الموقع بواسطة <a class="text-green-600 hover:underline" href="/ar/author-alex-morgan.html">فريق MyMegaCalculator</a>، مع التركيز على إنشاء حاسبات دقيقة، عملية، وسهلة الاستخدام عبر الإنترنت. يتم اختبار كل أداة بدقة قبل إطلاقها، ونراجع حاسباتنا بانتظام للحفاظ على أعلى مستويات الدقة.</p>
+<p>تتم إدارة كل حاسبة على هذا الموقع بواسطة <a class="text-green-600 hover:underline" href="/ar/author-alex-morgan">فريق MyMegaCalculator</a>، مع التركيز على إنشاء حاسبات دقيقة، عملية، وسهلة الاستخدام عبر الإنترنت. يتم اختبار كل أداة بدقة قبل إطلاقها، ونراجع حاسباتنا بانتظام للحفاظ على أعلى مستويات الدقة.</p>
 <h3 class="text-lg font-bold text-gray-900 pt-2">متوافقة مع الجوال وسهلة الوصول</h3>
 <p>جميع حاسباتنا متجاوبة بالكامل ومحسّنة للهواتف الذكية والأجهزة اللوحية وأجهزة الكمبيوتر. يمكنك استخدامها في موقع العمل، أو في المطبخ، أو على مكتبك بسهولة. الموقع مبني وفق معايير <strong>إمكانية الوصول WCAG 2.1 AA</strong> ليكون ملائماً للجميع.</p>
 <h3 class="text-lg font-bold text-gray-900 pt-2">مدونة وأدلة تعليمية</h3>
-<p>بالإضافة إلى الحاسبات، ننشر أدلة عملية لمساعدتك على فهم الحسابات اليومية. تفضل بزيارة <a class="text-green-600 hover:underline" href="/ar/blog.html">المدونة</a> لقراءة نصائح تحسين المنازل ودليل شراء البلاط ودليل حساب المساحة والنسب المئوية.</p>
+<p>بالإضافة إلى الحاسبات، ننشر أدلة عملية لمساعدتك على فهم الحسابات اليومية. تفضل بزيارة <a class="text-green-600 hover:underline" href="/ar/blog">المدونة</a> لقراءة نصائح تحسين المنازل ودليل شراء البلاط ودليل حساب المساحة والنسب المئوية.</p>
 </div>
 </div>
 </section>
@@ -485,7 +478,7 @@
 <span class="text-green-600 text-xl group-open:rotate-180 transition-transform">▼</span>
 </summary>
 <div class="px-5 pb-5 text-gray-600 text-sm leading-relaxed">
-<p>نقدم 10 حاسبات مجانية: <a class="text-green-600 hover:underline" href="/ar/tile-calculator.html">حاسبة البلاط</a>، <a class="text-green-600 hover:underline" href="/ar/square-footage-calculator.html">حاسبة المساحة</a>، <a class="text-green-600 hover:underline" href="/ar/paint-calculator.html">حاسبة الدهان</a>، <a class="text-green-600 hover:underline" href="/ar/bmi-calculator.html">حاسبة كتلة الجسم BMI</a>، <a class="text-green-600 hover:underline" href="/ar/calorie-calculator.html">حاسبة السعرات الحرارية</a>، <a class="text-green-600 hover:underline" href="/ar/age-calculator.html">حاسبة العمر</a>، <a class="text-green-600 hover:underline" href="/ar/loan-calculator.html">حاسبة القروض</a>، <a class="text-green-600 hover:underline" href="/ar/percentage-calculator.html">حاسبة النسبة المئوية</a>، <a class="text-green-600 hover:underline" href="/ar/weight-converter.html">محول الوزن</a>، و<a class="text-green-600 hover:underline" href="/ar/feet-and-inches-calculator.html">محول القدم والبوصة إلى سم</a>.</p>
+<p>نقدم 10 حاسبات مجانية: <a class="text-green-600 hover:underline" href="/ar/tile-calculator">حاسبة البلاط</a>، <a class="text-green-600 hover:underline" href="/ar/square-footage-calculator">حاسبة المساحة</a>، <a class="text-green-600 hover:underline" href="/ar/paint-calculator">حاسبة الدهان</a>، <a class="text-green-600 hover:underline" href="/ar/bmi-calculator">حاسبة كتلة الجسم BMI</a>، <a class="text-green-600 hover:underline" href="/ar/calorie-calculator">حاسبة السعرات الحرارية</a>، <a class="text-green-600 hover:underline" href="/ar/age-calculator">حاسبة العمر</a>، <a class="text-green-600 hover:underline" href="/ar/loan-calculator">حاسبة القروض</a>، <a class="text-green-600 hover:underline" href="/ar/percentage-calculator">حاسبة النسبة المئوية</a>، <a class="text-green-600 hover:underline" href="/ar/weight-converter">محول الوزن</a>، و<a class="text-green-600 hover:underline" href="/ar/feet-and-inches-calculator">محول القدم والبوصة إلى سم</a>.</p>
 </div>
 </details>
 <details class="bg-white rounded-2xl border border-gray-100 shadow-sm group">
@@ -503,7 +496,7 @@
 <span class="text-green-600 text-xl group-open:rotate-180 transition-transform">▼</span>
 </summary>
 <div class="px-5 pb-5 text-gray-600 text-sm leading-relaxed">
-<p>يتم إدارة موقع MyMegaCalculator بواسطة <a class="text-green-600 hover:underline" href="/ar/author-alex-morgan.html">فريق MyMegaCalculator</a>، وهو فريق مكرس لإنشاء حاسبات دقيقة، عملية، وسهلة الاستخدام عبر الإنترنت.</p>
+<p>يتم إدارة موقع MyMegaCalculator بواسطة <a class="text-green-600 hover:underline" href="/ar/author-alex-morgan">فريق MyMegaCalculator</a>، وهو فريق مكرس لإنشاء حاسبات دقيقة، عملية، وسهلة الاستخدام عبر الإنترنت.</p>
 </div>
 </details>
 <details class="bg-white rounded-2xl border border-gray-100 shadow-sm group">
@@ -528,7 +521,7 @@
 </div>
 </section>
 <!-- MODERN PREMIUM FOOTER -->
-<footer class="mmc-footer" dir="rtl"><div class="mmc-footer-inner"><div class="mmc-footer-brand"><a class="mmc-footer-logo" href="/ar/">MyMega<span>Calculator</span></a><p>حاسبات عربية مجانية وسهلة الاستخدام لفهم الأرقام وإنجاز الحسابات اليومية بسرعة ووضوح.</p><div class="mmc-footer-trust">🔒 تتم الحسابات داخل المتصفح ولا نطلب تخزين مدخلات الحاسبات.</div></div><div><h3>الحاسبات</h3><a href="/ar/percentage-calculator.html">النسبة المئوية</a><a href="/ar/loan-calculator.html">القروض</a><a href="/ar/age-calculator.html">العمر</a><a href="/ar/bmi-calculator.html">كتلة الجسم BMI</a><a href="/ar/weight-converter.html">تحويل الوزن</a><a href="/ar/square-footage-calculator.html">المساحة</a></div><div><h3>المحتوى</h3><a href="/ar/categories/index.html">التصنيفات</a><a href="/ar/blog.html">المدونة العربية</a><a href="/ar/about-us.html">من نحن</a><a href="/ar/author-alex-morgan.html">المؤلف</a><a href="/ar/privacy-policy.html">سياسة الخصوصية</a><a href="/ar/cookie-policy.html">سياسة ملفات الارتباط</a><a href="/ar/terms-of-service.html">شروط الخدمة</a><a href="/ar/contact.html">اتصل بنا</a></div></div><div class="mmc-footer-bottom">© 2026 MyMegaCalculator.com — جميع الحقوق محفوظة.</div></footer>
+<footer class="mmc-footer" dir="rtl"><div class="mmc-footer-inner"><div class="mmc-footer-brand"><a class="mmc-footer-logo" href="/ar/">MyMega<span>Calculator</span></a><p>حاسبات عربية مجانية وسهلة الاستخدام لفهم الأرقام وإنجاز الحسابات اليومية بسرعة ووضوح.</p><div class="mmc-footer-trust">🔒 تتم الحسابات داخل المتصفح ولا نطلب تخزين مدخلات الحاسبات.</div></div><div><h3>الحاسبات</h3><a href="/ar/percentage-calculator">النسبة المئوية</a><a href="/ar/loan-calculator">القروض</a><a href="/ar/age-calculator">العمر</a><a href="/ar/bmi-calculator">كتلة الجسم BMI</a><a href="/ar/weight-converter">تحويل الوزن</a><a href="/ar/square-footage-calculator">المساحة</a></div><div><h3>المحتوى</h3><a href="/ar/categories/">التصنيفات</a><a href="/ar/blog">المدونة العربية</a><a href="/ar/about-us">من نحن</a><a href="/ar/author-alex-morgan">المؤلف</a><a href="/ar/privacy-policy">سياسة الخصوصية</a><a href="/ar/cookie-policy">سياسة ملفات الارتباط</a><a href="/ar/terms-of-service">شروط الخدمة</a><a href="/ar/contact">اتصل بنا</a></div></div><div class="mmc-footer-bottom">© 2026 MyMegaCalculator.com — جميع الحقوق محفوظة.</div></footer>
 <script>
         (function() {
           var btn = document.getElementById('mobileMenuBtn');
