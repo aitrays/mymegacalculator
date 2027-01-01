@@ -81,46 +81,7 @@
     </script>
 
     <!-- JSON-LD: FAQPage -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How does the age calculator handle leap years?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Our calculator accounts for all Gregorian leap years (years divisible by 4, except century years unless divisible by 400), ensuring accurate total day counts and exact month/day differences."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I calculate my age on a specific future or past date?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes! You can adjust the 'Age as of' date field to calculate how old you will be on an upcoming milestone, retirement date, or how old you were on a historical event."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How is the next birthday countdown computed?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The calculator finds your upcoming birthday in the current or next calendar year, and counts down the exact months, days, and shows the day of the week your birthday falls on."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is my birthdate recorded or stored on any server?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. All date arithmetic occurs entirely inside your browser using client-side JavaScript. No dates or personally identifiable information are logged or sent across the network."
-          }
-        }
-      ]
-    }
-    </script>
+    
 
     <link rel="stylesheet" href="/english-bundle.css?v=14">
     <link rel="alternate" hreflang="en" href="https://mymegacalculator.com/age-calculator" />
@@ -131,6 +92,39 @@
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <link rel="alternate icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does the age calculator handle leap years?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our calculator accounts for all Gregorian leap years, ensuring accurate total day counts and exact month/day differences."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I calculate my age on a specific future or past date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! You can adjust the \"Age as of Date\" field to calculate how old you will be on an upcoming retirement date or anniversary."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my birthdate recorded or stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All date arithmetic occurs entirely inside your browser using client-side JavaScript. No dates are logged or stored."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans leading-relaxed min-h-screen flex flex-col justify-between">
 

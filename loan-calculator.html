@@ -84,46 +84,7 @@ const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc
     </script>
 
     <!-- JSON-LD: FAQPage -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How is a monthly loan payment calculated?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Monthly payments for a fixed-rate loan use the standard amortization formula: M = P [ i(1 + i)^n ] / [ (1 + i)^n – 1], where P is the loan principal, i is the monthly interest rate, and n is the total number of monthly payments."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is an amortization schedule?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "An amortization schedule is a complete table showing the breakdown of every periodic payment into principal and interest, alongside the remaining loan balance after each period."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can this calculator be used for mortgages and auto loans?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, this tool works accurately for home mortgages, auto loans, personal loans, student loans, and business financing."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does this calculator store my financial inputs?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. All financial calculations occur directly in your browser using JavaScript. No numbers or details are ever stored or transmitted."
-          }
-        }
-      ]
-    }
-    </script>
+    
 
     <link rel="stylesheet" href="/english-bundle.css?v=14">
     <link rel="alternate" hreflang="en" href="https://mymegacalculator.com/loan-calculator" />
@@ -134,6 +95,39 @@ const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <link rel="alternate icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is a monthly loan payment calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Monthly payments use the standard fixed amortization formula: M = P × [ i(1 + i)^n ] / [ (1 + i)^n – 1 ] , where P is the principal, i is the monthly interest rate (annual rate ÷ 12), and n is total months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this for home mortgages and car loans?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, the math applies accurately to mortgages (15, 20, 30 years), auto loans (3 to 7 years), and personal loans."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is any financial information saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All calculations run strictly in your web browser with 100% privacy."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans leading-relaxed min-h-screen flex flex-col justify-between">
 
@@ -396,7 +390,8 @@ const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc
             <p>Early payments often contain more interest because the outstanding principal is largest. Each payment reduces interest slightly as principal falls. Request a lender amortization schedule and compare its first, middle, and final rows with your estimate. Do not assume an extra payment changes the term unless the lender applies it to principal.</p>
         </section>
         <section><h2 class="text-2xl font-bold text-gray-900">Affordability Check</h2><p>Compare the estimated payment with reliable monthly income and leave room for utilities, maintenance, insurance, savings, and emergencies. A lender’s approval is not the same as a comfortable budget. Ask whether the rate is fixed, when the first payment is due, and what happens after a missed payment.</p><h3 class="text-xl font-bold text-gray-900">Document the assumptions</h3><p>Write down principal, rate, term, payment frequency, fees, and the date of the estimate. This makes two offers comparable and explains why a later quote may differ.</p></section>
-<section class="max-w-4xl mx-auto px-4 pb-12"><div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6"><h2 class="text-xl font-extrabold text-gray-900">Loan estimate and assumptions</h2><p class="text-sm text-gray-600 leading-relaxed mt-3">This calculator estimates a fixed-rate amortizing loan from principal, annual interest rate, and term. It does not include lender fees, insurance, taxes, prepayment penalties, or variable-rate changes. It is not financial advice; compare the lender’s official disclosure before borrowing.</p></div></section></main>
+<section class="max-w-4xl mx-auto px-4 pb-12"><div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6"><h2 class="text-xl font-extrabold text-gray-900">Loan estimate and assumptions</h2><p class="text-sm text-gray-600 leading-relaxed mt-3">This calculator estimates a fixed-rate amortizing loan from principal, annual interest rate, and term. It does not include lender fees, insurance, taxes, prepayment penalties, or variable-rate changes. It is not financial advice; compare the lender’s official disclosure before borrowing.</p></div></section><section class="max-w-4xl mx-auto px-4 pb-14 mmc-related-links"><div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6"><h2 class="text-2xl font-extrabold text-gray-900">Related calculators and guides</h2><ul class="list-disc list-inside space-y-2 mt-3 text-gray-600"><li><a class="text-green-700 font-semibold underline" href="/categories/finance">Finance &amp; Money Calculators</a></li><li><a class="text-green-700 font-semibold underline" href="/us-mortgage-calculator">US Mortgage Payment Calculator | United States</a></li><li><a class="text-green-700 font-semibold underline" href="/uk-mortgage-calculator">UK Mortgage Payment Calculator | United Kingdom</a></li></ul></div></section>
+</main>
 
     <!-- Footer -->
     <footer class="bg-gray-900 text-gray-300 border-t border-gray-800 mt-0 pt-12 pb-8">

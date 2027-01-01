@@ -41,12 +41,51 @@ for (const file of htmlFiles) {
     }
   }
 
+  // FAQ schema must describe the visible FAQ verbatim (audit H9): at most one
+  // FAQPage node per page (including inside @graph), and every schema question
+  // and answer must appear in the visible text after normalization.
+  const decodeEntities = (text) => text
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#0?39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)));
+  const normalizeText = (text) => decodeEntities(String(text || '').replace(/<[^>]+>/g, ' '))
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201c\u201d]/g, '"')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+  const visibleText = normalizeText(html
+    .replace(/<head\b[\s\S]*?<\/head>/gi, ' ')
+    .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<header\b[\s\S]*?<\/header>/gi, ' ')
+    .replace(/<footer\b[\s\S]*?<\/footer>/gi, ' ')
+    .replace(/<nav\b[\s\S]*?<\/nav>/gi, ' '));
   let faqPages = 0;
+  const collectFaq = (node) => {
+    if (Array.isArray(node)) { node.forEach(collectFaq); return; }
+    if (!node || typeof node !== 'object') return;
+    if (node['@type'] === 'FAQPage') {
+      faqPages += 1;
+      const entities = Array.isArray(node.mainEntity) ? node.mainEntity : [node.mainEntity].filter(Boolean);
+      for (const entity of entities) {
+        const question = normalizeText(entity && entity.name);
+        const answer = normalizeText(entity && entity.acceptedAnswer && entity.acceptedAnswer.text);
+        check(Boolean(question) && visibleText.includes(question),
+          `${rel}: FAQ schema question not visible verbatim: ${entity && entity.name}`);
+        check(Boolean(answer) && visibleText.includes(answer),
+          `${rel}: FAQ schema answer not visible verbatim for: ${entity && entity.name}`);
+      }
+    }
+    Object.values(node).forEach(collectFaq);
+  };
   for (const match of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     try {
-      const data = JSON.parse(match[1]);
-      const objects = Array.isArray(data) ? data : [data];
-      faqPages += objects.filter((item) => item && item['@type'] === 'FAQPage').length;
+      collectFaq(JSON.parse(match[1]));
     } catch (error) {
       failures.push(`${rel}: invalid JSON-LD (${error.message})`);
     }
