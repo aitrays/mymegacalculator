@@ -83,62 +83,7 @@
     </script>
 
     <!-- JSON-LD: FAQPage -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is considered a healthy or normal BMI range?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "According to the World Health Organization (WHO), a standard healthy BMI for adults is between 18.5 and 24.9 kg/m². A score below 18.5 indicates underweight, 25.0 to 29.9 is categorized as overweight, and 30.0 or higher is classified as obesity. For individuals of Asian descent, some population-specific guidance uses a lower upper limit of 22.9 kg/m²."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How is my healthy target weight range determined?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Your healthy weight range is calculated by multiplying your height in meters squared by the lower (18.5) and upper (24.9) normal BMI limits: Min Weight = 18.5 × (Height in m)² and Max Weight = 24.9 × (Height in m)²."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why do athletes and weightlifters often get high BMI scores?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "BMI relies solely on gross scale weight and vertical height without distinguishing between dense skeletal muscle and adipose fat tissue. Strength athletes with high muscle mass frequently register an overweight or obese BMI despite excellent metabolic health."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the difference between standard BMI and the New BMI formula?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The standard formula uses height squared (h²), which can distort results for very tall or short individuals. The New BMI formula by Oxford University uses a height exponent of 2.5 (1.3 × weight / height^2.5) to better reflect human volume."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does BMI apply equally to children, teenagers, and older adults?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "For children and adolescents aged 2 to 19, CDC BMI-for-age percentiles are used. For adults aged 65 and older, slightly higher BMI scores (23 to 27 kg/m²) are protective against bone density loss and frailty."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is my personal health data saved on your servers?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Calculator inputs are processed in your browser and are not intentionally stored by MyMegaCalculator. Analytics and advertising technologies, when enabled, are described in the Privacy Policy."
-          }
-        }
-      ]
-    }
-    </script>
+    
 
     <link rel="stylesheet" href="/english-bundle.css?v=14">
     <link rel="alternate" hreflang="en" href="https://mymegacalculator.com/bmi-calculator" />
@@ -149,6 +94,63 @@
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <link rel="alternate icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is considered a healthy or normal BMI range?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "According to the World Health Organization (WHO), a standard healthy BMI for adults is between 18.5 and 24.9 kg/m² . A score below 18.5 indicates underweight, 25.0 to 29.9 is categorized as overweight, and 30.0 or higher is classified as obesity. For individuals of Asian descent, some population-specific guidance uses a lower upper limit of 22.9 kg/m²."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is my healthy target weight range determined?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your healthy weight range is calculated by multiplying your height in meters squared by the lower (18.5) and upper (24.9) normal BMI limits: Min Weight = 18.5 × (Height in m)² and Max Weight = 24.9 × (Height in m)² . For example, for someone standing 5 ft 10 in (1.78 m), the healthy weight window is 58.6 kg to 78.9 kg (129 lbs to 174 lbs)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do athletes and weightlifters often get high BMI scores?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BMI relies solely on gross scale weight and vertical height without distinguishing between dense, vascular skeletal muscle and adipose fat tissue. Strength athletes and bodybuilders with substantial muscle mass and low body fat frequently register an \"overweight\" or \"obese\" BMI despite having pristine metabolic health."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between standard BMI and the \"New BMI\" formula?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The standard Quetelet formula uses a height exponent of 2 ( h 2 ), which can slightly distort results for very tall or very short people. The \"New BMI\" formula, engineered by Oxford University mathematician Nick Trefethen, uses a height exponent of 2.5 (1.3 × weight ÷ height 2.5 ) to more accurately reflect three-dimensional volumetric human growth."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does BMI apply equally to children, teenagers, and older adults?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. For children and adolescents aged 2 to 19, healthcare providers use BMI-for-age percentiles referenced against CDC growth curves. For adults aged 65 and older, slightly higher BMI scores (e.g. 23 to 27 kg/m²) are often protective against osteoporosis, nutritional decline, and frailty."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my personal health data saved on your servers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Never. All calculations run strictly in your local browser using client-side JavaScript. We do not store, track, log, or transmit any height, weight, or personal health metrics to any external server."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans leading-relaxed min-h-screen flex flex-col justify-between">
 
@@ -595,6 +597,7 @@
                 </div>
             </section>
         </div>
+<section class="max-w-4xl mx-auto px-4 pb-14 mmc-related-links"><div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6"><h2 class="text-2xl font-extrabold text-gray-900">Related calculators and guides</h2><ul class="list-disc list-inside space-y-2 mt-3 text-gray-600"><li><a class="text-green-700 font-semibold underline" href="/categories/health">Health &amp; Fitness Calculators</a></li><li><a class="text-green-700 font-semibold underline" href="/blog-calorie-calculator-guide">Calorie Calculator Guide | Daily Energy Needs</a></li></ul></div></section>
 </main>
 
     <!-- Footer -->

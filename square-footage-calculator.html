@@ -31,66 +31,70 @@
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebApplication",
-          "name": "Square Footage Calculator",
-          "applicationCategory": "CalculatorApplication",
-          "operatingSystem": "Any",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          "url": "https://mymegacalculator.com/square-footage-calculator",
-          "description": "Calculate square footage quickly and accurately for rooms, floors, and construction projects. Free online area calculator with multiple unit conversions.",
-          "author": {
-            "@type": "Organization",
-            "name": "MyMegaCalculator Editorial Team",
-            "url": "https://mymegacalculator.com/author-alex-morgan"
-          },
-          "publisher": {
-            "@type": "Organization",
-            "name": "MyMegaCalculator",
-            "url": "https://mymegacalculator.com"
-          }
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "How do I convert square feet to square meters?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Multiply your square footage by 0.092903 to get the total area in square meters."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What if my room is not a perfect rectangle?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Divide the irregular space into separate rectangular zones, calculate the square footage of each zone, and add them together."
-              }
-            }
-          ]
-        }
-      ]
+      "@type": "WebApplication",
+      "name": "Square Footage Calculator",
+      "applicationCategory": "CalculatorApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "url": "https://mymegacalculator.com/square-footage-calculator",
+      "description": "Calculate square footage quickly and accurately for rooms, floors, and construction projects. Free online area calculator with multiple unit conversions.",
+      "author": {
+        "@type": "Organization",
+        "name": "MyMegaCalculator Editorial Team",
+        "url": "https://mymegacalculator.com/author-alex-morgan"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MyMegaCalculator",
+        "url": "https://mymegacalculator.com"
+      }
     }
-    </script>
+  ]
+}
+</script>
 
     <link rel="stylesheet" href="/english-bundle.css?v=14">
     <link rel="alternate" hreflang="en" href="https://mymegacalculator.com/square-footage-calculator" />
     <link rel="alternate" hreflang="ar" href="https://mymegacalculator.com/ar/square-footage-calculator" />
     <link rel="alternate" hreflang="x-default" href="https://mymegacalculator.com/square-footage-calculator" />
     
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does square footage mean?", "acceptedAnswer": {"@type": "Answer", "text": "Square footage is the area of a surface measured in square feet."}}, {"@type": "Question", "name": "Can I calculate irregular rooms?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, when the room can be divided into simpler shapes whose areas can be calculated separately."}}, {"@type": "Question", "name": "Should I add extra material?", "acceptedAnswer": {"@type": "Answer", "text": "For flooring and similar projects, a project-specific waste allowance is often useful."}}, {"@type": "Question", "name": "Why can my contractor total differ?", "acceptedAnswer": {"@type": "Answer", "text": "Quotes can include waste, cuts, installation constraints, thresholds, or areas that a simple room measurement excludes."}}]}</script>
+
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <link rel="alternate icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I convert square feet to square meters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply your square footage by 0.092903 to get the total area in square meters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my room is not a perfect rectangle?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the irregular space into separate rectangular zones, calculate the square footage of each zone, and add them together."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans leading-relaxed min-h-screen flex flex-col justify-between">
 

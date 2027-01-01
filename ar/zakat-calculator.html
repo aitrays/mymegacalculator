@@ -81,38 +81,7 @@
     </script>
 
     <!-- JSON-LD: FAQPage -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "كيف يتم حساب نصاب الزكاة؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "يُحسب النصاب بناءً على قيمة 85 جراماً من الذهب الخالص (عيار 24). إذا بلغ صافي ثروتك هذه القيمة أو زاد عنها، وحال عليها الحول (سنة هجرية كاملة)، تجب فيها الزكاة."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "ما هو المقدار الواجب إخراجه في زكاة المال؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "المقدار الواجب إخراجه هو ربع العشر، أي ما يعادل 2.5% من إجمالي الثروة الخاضعة للزكاة بعد خصم الديون."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "هل تجب الزكاة في الحلي والذهب الملبوس؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "اختلف العلماء في زكاة الحلي المعد للاستعمال الشخصي، ولكن الأرجح والأحوط إخراج زكاته إذا بلغ النصاب وحال عليه الحول."
-          }
-        }
-      ]
-    }
-    </script>
+    
 
     
     
@@ -128,6 +97,47 @@
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <link rel="alternate icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "هل تجب الزكاة في الراتب الشهري؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "الراتب الشهري بحد ذاته لا زكاة فيه فور استلامه. ولكن إذا ادخرت منه مبلغاً، وبلغ إجمالي مدخراتك (مع أموالك الأخرى) حد النصاب، وحال عليه الحول (سنة هجرية)، فتجب الزكاة في ذلك المدخر."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل أحسب ديوني التي للآخرين عليّ؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "نعم، تُخصم الديون الحالة (التي يجب عليك سدادها الآن) من إجمالي ثروتك قبل حساب الزكاة، لأن هذا المال مستحق لأصحابه وليس في ملكك التام."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "كيف أحسب زكاة عروض التجارة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "تُقوّم البضائع المعدة للبيع بسعر السوق الحالي (سعر الجملة أو التجزئة الذي تبيع به) في يوم وجوب الزكاة، وتضاف قيمتها إلى النقد المتاح ثم تُخرج زكاتها بنسبة 2.5%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يتم تخزين أرقامي وحساباتي في الموقع؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "إطلاقاً. لضمان خصوصيتك وأمان بياناتك، تتم جميع العمليات الحسابية داخل متصفحك فقط، ولا يتم إرسال أو حفظ أي أرقام على خوادمنا."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans leading-relaxed min-h-screen flex flex-col justify-between">
 
@@ -354,7 +364,8 @@
                 </div>
             </section>
         </div>
-    </main>
+    <section class="max-w-4xl mx-auto px-4 pb-14 mmc-related-links"><div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6"><h2 class="text-2xl font-extrabold text-gray-900">حاسبات وأدلة ذات صلة</h2><ul class="list-disc list-inside space-y-2 mt-3 text-gray-600"><li><a class="text-green-700 font-semibold underline" href="/ar/blog/zakat-guide">الدليل الشامل لأحكام الزكاة في الإسلام</a></li><li><a class="text-green-700 font-semibold underline" href="/ar/saudi-zakat-calculator">حاسبة الزكاة السعودية | زكاة المال</a></li><li><a class="text-green-700 font-semibold underline" href="/ar/inheritance-calculator">حاسبة المواريث الشرعية - تقسيم الميراث والتركة</a></li><li><a class="text-green-700 font-semibold underline" href="/ar/categories/finance">المال والتمويل</a></li><li><a class="text-green-700 font-semibold underline" href="/ar/blog/inheritance-laws">علم الفرائض وتقسيم المواريث في الإسلام</a></li><li><a class="text-green-700 font-semibold underline" href="/ar/iddah-calculator">حاسبة العدة</a></li></ul></div></section>
+</main>
 
     <!-- Footer -->
     <footer class="bg-gray-900 text-gray-300 border-t border-gray-800 mt-12 pt-12 pb-8">

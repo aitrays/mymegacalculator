@@ -31,74 +31,78 @@
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebApplication",
-          "name": "Percentage Calculator",
-          "applicationCategory": "CalculatorApplication",
-          "operatingSystem": "Any",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          "url": "https://mymegacalculator.com/percentage-calculator",
-          "description": "Free online percentage calculator. Calculate percentage increase, decrease, discounts, and what percent one number is of another.",
-          "author": {
-            "@type": "Organization",
-            "name": "MyMegaCalculator Editorial Team",
-            "url": "https://mymegacalculator.com/author-alex-morgan"
-          },
-          "publisher": {
-            "@type": "Organization",
-            "name": "MyMegaCalculator",
-            "url": "https://mymegacalculator.com"
-          }
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "How do I calculate a percentage increase?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Use the formula: ((New Value − Original Value) ÷ Original Value) × 100. For example, if a price goes from $80 to $100, the increase is ((100 − 80) ÷ 80) × 100 = 25%."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How do I calculate a discount percentage?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "To find the discount amount, multiply the original price by the discount percentage divided by 100. For a 20% discount on $150: 150 × 0.20 = $30 discount. The final price is $120."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What is the easiest way to calculate percentages mentally?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "For 10%, simply move the decimal point one place to the left. For 5%, take half of 10%. For 20%, double 10%. For 50%, divide by 2. These building blocks make mental math much faster."
-              }
-            }
-          ]
-        }
-      ]
+      "@type": "WebApplication",
+      "name": "Percentage Calculator",
+      "applicationCategory": "CalculatorApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "url": "https://mymegacalculator.com/percentage-calculator",
+      "description": "Free online percentage calculator. Calculate percentage increase, decrease, discounts, and what percent one number is of another.",
+      "author": {
+        "@type": "Organization",
+        "name": "MyMegaCalculator Editorial Team",
+        "url": "https://mymegacalculator.com/author-alex-morgan"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MyMegaCalculator",
+        "url": "https://mymegacalculator.com"
+      }
     }
-    </script>
+  ]
+}
+</script>
 
     <link rel="stylesheet" href="/english-bundle.css?v=14">
     <link rel="alternate" hreflang="en" href="https://mymegacalculator.com/percentage-calculator" />
     <link rel="alternate" hreflang="ar" href="https://mymegacalculator.com/ar/percentage-calculator" />
     <link rel="alternate" hreflang="x-default" href="https://mymegacalculator.com/percentage-calculator" />
     
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I manually calculate what percent one number is of another?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the part by the whole, then multiply by 100. For example, 45 is what percent of 300? Answer: (45 ÷ 300) × 100 = 15%. This formula works for test scores, budget allocations, survey results, and any ratio comparison."}}, {"@type": "Question", "name": "What is the formula for percentage increase and decrease?", "acceptedAnswer": {"@type": "Answer", "text": "Percentage Increase = ((New Value − Old Value) ÷ Old Value) × 100. Percentage Decrease = ((Old Value − New Value) ÷ Old Value) × 100. Example: a price rises from $80 to $100. Increase = ((100 − 80) ÷ 80) × 100 = 25%. If it then falls back to $80 from $100, decrease = ((100 − 80) ÷ 100) × 100 = 20% — note the base value changes."}}, {"@type": "Question", "name": "How do percentage points differ from a percentage change?", "acceptedAnswer": {"@type": "Answer", "text": "Percentage points measure the arithmetic difference between two percentages. If an interest rate rises from 3% to 5%, that is a 2 percentage-point increase but a 66.7% relative increase. Percentage change uses the original value as the base, while percentage points simply subtract one percentage from another. Always clarify which metric you are using when reporting changes."}}, {"@type": "Question", "name": "Can a percentage be greater than 100%?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A percentage exceeds 100% whenever the part is larger than the reference whole. For example, if sales this year are $250,000 and last year were $200,000, this year is 125% of last year — a 25% increase. Percentages above 100% are common in growth metrics, profit margins, and overcapacity situations."}}]}</script>
+
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <link rel="alternate icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate a percentage increase?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the formula: ((New Value − Original Value) ÷ Original Value) × 100. For example, if a price goes from $80 to $100, the increase is ((100 − 80) ÷ 80) × 100 = 25%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate a discount percentage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "To find the discount amount, multiply the original price by the discount percentage divided by 100. For a 20% discount on $150: 150 × 0.20 = $30 discount. The final price is $120."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the easiest way to calculate percentages mentally?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For 10%, simply move the decimal point one place to the left. For 5%, take half of 10%. For 20%, double 10%. For 50%, divide by 2. These building blocks make mental math much faster."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans leading-relaxed min-h-screen flex flex-col justify-between">
 
@@ -547,6 +551,7 @@
 
       </div>
     </section>
+<section class="max-w-4xl mx-auto px-4 pb-14 mmc-related-links"><div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6"><h2 class="text-2xl font-extrabold text-gray-900">Related calculators and guides</h2><ul class="list-disc list-inside space-y-2 mt-3 text-gray-600"><li><a class="text-green-700 font-semibold underline" href="/categories/finance">Finance &amp; Money Calculators</a></li><li><a class="text-green-700 font-semibold underline" href="/us-sales-tax-calculator">US Sales Tax Calculator | United States</a></li><li><a class="text-green-700 font-semibold underline" href="/blog-loan-calculator-guide">Loan Calculator Guide | Payments &amp; Amortization</a></li></ul></div></section>
 </main>
 
     <!-- Footer -->
