@@ -6,3 +6,6 @@ git_diff_output.txt
 temp-test/
 .DS_Store
 Thumbs.db
+.env*
+*.pem
+*.key

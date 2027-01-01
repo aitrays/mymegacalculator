@@ -3,7 +3,7 @@
 <head>
 <link rel="preconnect" href="https://pagead2.googlesyndication.com">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4399808216500182" crossorigin="anonymous"></script>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#16a34a">
@@ -168,8 +168,8 @@
                     <div class="space-y-2">
                         <label id="lengthLabel" for="lengthMain" class="block text-sm font-bold text-gray-700">Length (Feet)</label>
                         <div class="grid grid-cols-2 gap-2">
-                            <input type="number" id="lengthMain" min="0" placeholder="e.g. 12" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-lg font-semibold text-gray-900">
-                            <input type="number" id="lengthSub" min="0" max="11" placeholder="Inches / cm" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-lg font-semibold text-gray-900">
+                            <input inputmode="decimal" type="number" id="lengthMain" min="0" placeholder="e.g. 12" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-lg font-semibold text-gray-900">
+                            <input inputmode="decimal" type="number" id="lengthSub" aria-label="Length — inches / cm part" min="0" max="11" placeholder="Inches / cm" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-lg font-semibold text-gray-900">
                         </div>
                     </div>
 
@@ -177,8 +177,8 @@
                     <div class="space-y-2">
                         <label id="widthLabel" for="widthMain" class="block text-sm font-bold text-gray-700">Width (Feet)</label>
                         <div class="grid grid-cols-2 gap-2">
-                            <input type="number" id="widthMain" min="0" placeholder="e.g. 10" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-lg font-semibold text-gray-900">
-                            <input type="number" id="widthSub" min="0" max="11" placeholder="Inches / cm" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-lg font-semibold text-gray-900">
+                            <input inputmode="decimal" type="number" id="widthMain" min="0" placeholder="e.g. 10" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-lg font-semibold text-gray-900">
+                            <input inputmode="decimal" type="number" id="widthSub" aria-label="Width — inches / cm part" min="0" max="11" placeholder="Inches / cm" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-lg font-semibold text-gray-900">
                         </div>
                     </div>
                 </div>

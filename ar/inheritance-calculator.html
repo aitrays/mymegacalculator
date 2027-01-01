@@ -6,7 +6,7 @@
 <script>
 const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc + str + (values[i] !== undefined ? String(values[i]).replace(/[&<>'"]/g, tag => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'}[tag])) : ''), '');
 </script>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#16a34a">
@@ -159,14 +159,14 @@ const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc
                 
                 <div class="bg-gray-50 rounded-2xl p-4 border border-gray-100">
                     <label for="estateValue" class="block text-sm font-bold text-gray-900 mb-2">قيمة التركة الإجمالية (بعد خصم الديون والوصية)</label>
-                    <input type="number" id="estateValue" value="100000" min="0" step="any" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right">
+                    <input inputmode="decimal" type="number" id="estateValue" value="100000" min="0" step="any" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right">
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <!-- Deceased Gender -->
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">جنس المتوفى</label>
-                        <select id="deceasedGender" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 bg-white">
+                        <select id="deceasedGender" aria-label="جنس المتوفى" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 bg-white">
                             <option value="male">ذكر (رجل)</option>
                             <option value="female">أنثى (امرأة)</option>
                         </select>
@@ -175,7 +175,7 @@ const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc
                     <!-- Spouse -->
                     <div id="spouseContainer">
                         <label id="spouseLabel" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">الزوجة (الزوجات)</label>
-                        <select id="spouseCount" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 bg-white">
+                        <select id="spouseCount" aria-label="عدد الزوجات" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 bg-white">
                             <option value="0">لا يوجد</option>
                             <option value="1" selected>1 (زوجة واحدة)</option>
                             <option value="2">2 (زوجتان)</option>
@@ -187,19 +187,19 @@ const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc
                     <!-- Sons -->
                     <div>
                         <label for="sons" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">عدد الأبناء الذكور</label>
-                        <input type="number" id="sons" value="1" min="0" step="1" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right">
+                        <input inputmode="decimal" type="number" id="sons" value="1" min="0" step="1" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right">
                     </div>
 
                     <!-- Daughters -->
                     <div>
                         <label for="daughters" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">عدد البنات الإناث</label>
-                        <input type="number" id="daughters" value="1" min="0" step="1" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right">
+                        <input inputmode="decimal" type="number" id="daughters" value="1" min="0" step="1" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right">
                     </div>
 
                     <!-- Father -->
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">الأب</label>
-                        <select id="fatherAlive" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 bg-white">
+                        <select id="fatherAlive" aria-label="الأب" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 bg-white">
                             <option value="true" selected>على قيد الحياة</option>
                             <option value="false">متوفى</option>
                         </select>
@@ -208,7 +208,7 @@ const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc
                     <!-- Mother -->
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">الأم</label>
-                        <select id="motherAlive" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 bg-white">
+                        <select id="motherAlive" aria-label="الأم" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 bg-white">
                             <option value="true" selected>على قيد الحياة</option>
                             <option value="false">متوفاة</option>
                         </select>

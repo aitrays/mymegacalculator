@@ -6,7 +6,7 @@
 <script>
 const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc + str + (values[i] !== undefined ? String(values[i]).replace(/[&<>'"]/g, tag => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'}[tag])) : ''), '');
 </script>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#16a34a">
@@ -208,19 +208,19 @@ const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc
                     <!-- Loan Amount -->
                     <div>
                         <label for="loanAmount" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">Loan Amount ($)</label>
-                        <input type="number" id="loanAmount" value="250000" min="100" max="100000000" step="500" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition">
+                        <input inputmode="decimal" type="number" id="loanAmount" value="250000" min="100" max="100000000" step="500" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition">
                     </div>
 
                     <!-- Interest Rate -->
                     <div>
                         <label for="interestRate" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">Annual Interest (%)</label>
-                        <input type="number" id="interestRate" value="6.5" min="0" max="100" step="0.05" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition">
+                        <input inputmode="decimal" type="number" id="interestRate" value="6.5" min="0" max="100" step="0.05" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition">
                     </div>
 
                     <!-- Loan Term -->
                     <div>
                         <label for="loanTermYears" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">Term (Years)</label>
-                        <input type="number" id="loanTermYears" value="30" min="1" max="50" step="1" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition">
+                        <input inputmode="decimal" type="number" id="loanTermYears" value="30" min="1" max="50" step="1" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition">
                     </div>
                 </div>
 
@@ -496,9 +496,12 @@ const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc
             const annualRate = parseFloat(interestRate.value) || 0;
             const years = parseFloat(loanTermYears.value) || 0;
 
-            if (principal <= 0 || years <= 0) {
+            const totalMonths = Math.round(years * 12);
+            if (!Number.isFinite(principal) || principal <= 0 || !(years > 0)
+                || !(annualRate >= 0) || annualRate > 100
+                || totalMonths < 1 || totalMonths > 1200) {
                 resMonthlyPayment.textContent = '—';
-                resTotalPaymentsCount.textContent = 'Enter a loan amount and a term greater than zero';
+                resTotalPaymentsCount.textContent = 'Enter a loan amount, a rate between 0 and 100, and a term between 1 month and 100 years';
                 resPrincipal.textContent = '—';
                 resTotalInterest.textContent = '—';
                 resTotalCost.textContent = '—';
@@ -510,7 +513,6 @@ const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc
                 return;
             }
 
-            const totalMonths = Math.round(years * 12);
             resTotalPaymentsCount.textContent = `${totalMonths} monthly payments`;
 
             let monthlyPayment = 0;
@@ -529,6 +531,19 @@ const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc
                 totalInterest = totalCost - principal;
             }
 
+            if (!Number.isFinite(monthlyPayment) || !Number.isFinite(totalCost)) {
+                resMonthlyPayment.textContent = '—';
+                resTotalPaymentsCount.textContent = 'Result is too large to display';
+                resPrincipal.textContent = '—';
+                resTotalInterest.textContent = '—';
+                resTotalCost.textContent = '—';
+                resPrincipalPct.textContent = '0%';
+                resInterestPct.textContent = '0%';
+                barPrincipal.style.width = '0%';
+                barInterest.style.width = '0%';
+                amortTableBody.textContent = '';
+                return;
+            }
             resMonthlyPayment.textContent = monthlyPayment.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             resPrincipal.textContent = `$${principal.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
             resTotalInterest.textContent = `$${Math.round(totalInterest).toLocaleString('en-US')}`;

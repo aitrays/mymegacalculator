@@ -7,7 +7,7 @@
 <script>
 const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc + str + (values[i] !== undefined ? String(values[i]).replace(/[&<>'"]/g, tag => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'}[tag])) : ''), '');
 </script>
-<meta charset="utf-8"/>
+<meta charset="utf-8"/><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="index, follow" name="robots"/>
 <meta content="#16a34a" name="theme-color"/>
@@ -198,17 +198,17 @@ const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc
 <!-- Loan Amount -->
 <div>
 <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1" for="loanAmount">مبلغ القرض المطلوب</label>
-<input class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="loanAmount" max="100000000" min="100" step="500" type="number" value="250000"/>
+<input inputmode="decimal" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="loanAmount" max="100000000" min="100" step="500" type="number" value="250000"/>
 </div>
 <!-- Interest Rate -->
 <div>
 <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1" for="interestRate">معدل الفائدة السنوية (%)</label>
-<input class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="interestRate" max="100" min="0" step="0.05" type="number" value="6.5"/>
+<input inputmode="decimal" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="interestRate" max="100" min="0" step="0.05" type="number" value="6.5"/>
 </div>
 <!-- Loan Term -->
 <div>
 <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1" for="loanTermYears">مدة السداد (سنوات)</label>
-<input class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="loanTermYears" max="50" min="1" step="1" type="number" value="30"/>
+<input inputmode="decimal" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="loanTermYears" max="50" min="1" step="1" type="number" value="30"/>
 </div>
 </div>
 <!-- Primary Results Box -->
@@ -439,9 +439,12 @@ const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc
             const annualRate = parseFloat(interestRate.value) || 0;
             const years = parseFloat(loanTermYears.value) || 0;
 
-            if (principal <= 0 || years <= 0) {
+            const totalMonths = Math.round(years * 12);
+            if (!Number.isFinite(principal) || principal <= 0 || !(years > 0)
+                || !(annualRate >= 0) || annualRate > 100
+                || totalMonths < 1 || totalMonths > 1200) {
                 resMonthlyPayment.textContent = '—';
-                resTotalPaymentsCount.textContent = 'أدخل مبلغ قرض ومدة أكبر من صفر';
+                resTotalPaymentsCount.textContent = 'أدخل مبلغ قرض ونسبة بين 0 و100 ومدة بين شهر واحد و100 سنة';
                 resPrincipal.textContent = '—';
                 resTotalInterest.textContent = '—';
                 resTotalCost.textContent = '—';
@@ -453,7 +456,6 @@ const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc
                 return;
             }
 
-            const totalMonths = Math.round(years * 12);
             resTotalPaymentsCount.textContent = `${totalMonths} قسط شهري`;
 
             let monthlyPayment = 0;
@@ -472,6 +474,19 @@ const sanitizeHTML = (strings, ...values) => strings.reduce((acc, str, i) => acc
                 totalInterest = totalCost - principal;
             }
 
+            if (!Number.isFinite(monthlyPayment) || !Number.isFinite(totalCost)) {
+                resMonthlyPayment.textContent = '—';
+                resTotalPaymentsCount.textContent = 'النتيجة كبيرة جداً لعرضها';
+                resPrincipal.textContent = '—';
+                resTotalInterest.textContent = '—';
+                resTotalCost.textContent = '—';
+                resPrincipalPct.textContent = '0%';
+                resInterestPct.textContent = '0%';
+                barPrincipal.style.width = '0%';
+                barInterest.style.width = '0%';
+                amortTableBody.textContent = '';
+                return;
+            }
             resMonthlyPayment.textContent = monthlyPayment.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             resPrincipal.textContent = principal.toLocaleString('en-US', { maximumFractionDigits: 0 });
             resTotalInterest.textContent = Math.round(totalInterest).toLocaleString('en-US');

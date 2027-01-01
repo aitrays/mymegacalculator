@@ -4,7 +4,7 @@
 <head>
 <link rel="preconnect" href="https://pagead2.googlesyndication.com">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4399808216500182" crossorigin="anonymous"></script>
-<meta charset="utf-8"/>
+<meta charset="utf-8"/><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="index, follow" name="robots"/>
 <meta content="#16a34a" name="theme-color"/>
@@ -223,26 +223,26 @@
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
 <div>
 <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1" for="roomLength" id="lengthLabel">طول الغرفة (متر)</label>
-<input class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="roomLength" max="500" min="1" step="0.1" type="number" value="4.5"/>
+<input inputmode="decimal" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="roomLength" max="500" min="1" step="0.1" type="number" value="4.5"/>
 </div>
 <div>
 <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1" for="roomWidth" id="widthLabel">عرض الغرفة (متر)</label>
-<input class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="roomWidth" max="500" min="1" step="0.1" type="number" value="3.5"/>
+<input inputmode="decimal" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="roomWidth" max="500" min="1" step="0.1" type="number" value="3.5"/>
 </div>
 <div>
 <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1" for="roomHeight" id="heightLabel">ارتفاع السقف (متر)</label>
-<input class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="roomHeight" max="100" min="1" step="0.1" type="number" value="2.8"/>
+<input inputmode="decimal" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="roomHeight" max="100" min="1" step="0.1" type="number" value="2.8"/>
 </div>
 </div>
 <!-- Openings & Coats -->
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2 border-t border-gray-100">
 <div>
 <label class="block text-xs font-bold text-gray-600 mb-1" for="doorsCount">عدد الأبواب</label>
-<input class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-sm text-gray-900 text-right" id="doorsCount" max="20" min="0" type="number" value="1"/>
+<input inputmode="decimal" class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-sm text-gray-900 text-right" id="doorsCount" max="20" min="0" type="number" value="1"/>
 </div>
 <div>
 <label class="block text-xs font-bold text-gray-600 mb-1" for="windowsCount">عدد النوافذ</label>
-<input class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-sm text-gray-900 text-right" id="windowsCount" max="20" min="0" type="number" value="2"/>
+<input inputmode="decimal" class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-sm text-gray-900 text-right" id="windowsCount" max="20" min="0" type="number" value="2"/>
 </div>
 <div>
 <label class="block text-xs font-bold text-gray-600 mb-1" for="coatsCount">عدد الأوجه (الطبقات)</label>
@@ -254,7 +254,7 @@
 </div>
 <div>
 <label class="block text-xs font-bold text-gray-600 mb-1" for="canPrice">سعر العبوة (اختياري)</label>
-<input class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-sm text-gray-900 text-right" id="canPrice" min="0" placeholder="مثال: 50" step="1" type="number"/>
+<input inputmode="decimal" class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-sm text-gray-900 text-right" id="canPrice" min="0" placeholder="مثال: 50" step="1" type="number"/>
 </div>
 </div>
 <!-- Primary Results Box -->
@@ -660,15 +660,26 @@
 
         function calculatePaint() {
             const unit = document.querySelector('input[name="unitType"]:checked').value;
-            const l = parseFloat(roomLength.value) || 0;
-            const w = parseFloat(roomWidth.value) || 0;
-            const h = parseFloat(roomHeight.value) || 0;
-            const doors = parseInt(doorsCount.value) || 0;
-            const windows = parseInt(windowsCount.value) || 0;
-            const coats = parseInt(coatsCount.value) || 2;
-            const price = parseFloat(canPrice.value) || 0;
+            const l = Number(roomLength.value);
+            const w = Number(roomWidth.value);
+            const h = Number(roomHeight.value);
+            const doors = Number(doorsCount.value);
+            const windows = Number(windowsCount.value);
+            const coats = Number(coatsCount.value);
+            const price = canPrice.value.trim() === '' ? 0 : Number(canPrice.value);
 
-            if (l <= 0 || w <= 0 || h <= 0) return;
+            if (!(l > 0) || !(w > 0) || !(h > 0)
+                || !Number.isInteger(doors) || doors < 0
+                || !Number.isInteger(windows) || windows < 0
+                || !Number.isInteger(coats) || coats < 1
+                || !(price >= 0)) {
+                resGrossArea.textContent = '—';
+                resNetArea.textContent = '—';
+                resExactVolume.textContent = '—';
+                resCansCount.textContent = '—';
+                resEstimatedCost.textContent = '—';
+                return;
+            }
 
             const perimeter = 2 * (l + w);
             const grossArea = perimeter * h;
@@ -691,6 +702,14 @@
             const totalAreaToCover = netArea * coats;
             const exactVolume = totalAreaToCover / coveragePerUnit;
             const cansNeeded = Math.ceil(exactVolume);
+            if (!Number.isFinite(exactVolume) || !Number.isFinite(cansNeeded)) {
+                resGrossArea.textContent = '—';
+                resNetArea.textContent = '—';
+                resExactVolume.textContent = '—';
+                resCansCount.textContent = '—';
+                resEstimatedCost.textContent = '—';
+                return;
+            }
 
             const areaUnit = unit === 'meters' ? 'م²' : 'قدم²';
             const volUnit = unit === 'meters' ? 'لتر' : 'جالون';
