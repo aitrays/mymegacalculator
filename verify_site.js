@@ -26,6 +26,9 @@ for (const file of htmlFiles) {
 
   const descriptions = html.match(/<meta\b[^>]*\bname=["']description["'][^>]*>/gi) || [];
   check(descriptions.length === 1, `${rel}: expected one meta description, found ${descriptions.length}`);
+  check(/<meta\b[^>]*\bname=["']referrer["'][^>]*\bcontent=["']strict-origin-when-cross-origin["']/i.test(html)
+    || /<meta\b[^>]*\bcontent=["']strict-origin-when-cross-origin["'][^>]*\bname=["']referrer["']/i.test(html),
+  `${rel}: missing meta referrer strict-origin-when-cross-origin`);
 
   const canonical = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']+)["']/i)
     || html.match(/<link\b[^>]*\bhref=["']([^"']+)["'][^>]*\brel=["']canonical["']/i);
@@ -76,6 +79,7 @@ for (const file of htmlFiles) {
     if (/\.(css|js|xml|ico|svg|png|jpe?g|webp|txt)$/i.test(url.pathname)) continue;
     check(localFileExists(url.pathname), `${rel}: broken internal link ${href}`);
     check(!url.pathname.endsWith('.html'), `${rel}: non-canonical .html internal link ${href}`);
+    check(url.pathname !== '/ar/categories/morocco', `${rel}: internal link to noindex duplicate /ar/categories/morocco`);
   }
 }
 
@@ -90,6 +94,8 @@ for (const url of sitemapUrls) {
 for (const match of sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
   check(/^\d{4}-\d{2}-\d{2}$/.test(match[1]), `sitemap.xml: invalid lastmod ${match[1]}`);
 }
+check(!/<changefreq>/.test(sitemap), 'sitemap.xml: changefreq should be removed');
+check(!/<priority>/.test(sitemap), 'sitemap.xml: priority should be removed');
 check((sitemap.match(/<lastmod>/g) || []).length < sitemapUrls.length,
   'sitemap.xml: lastmod should be limited to materially changed pages, not set on every URL');
 
@@ -109,6 +115,17 @@ const bannedTrustPhrases = [
   'thoroughly tested against known mathematical standards',
   'Clinical & Epidemiological Health Guide',
   'exhaustive medical',
+  // Arabic absolute privacy/accuracy/medical claims (audit H8)
+  'لا نخزن أو نسجل أو نتتبع',
+  'لا نخزن، نسجل، أو نتتبع',
+  'لا نسجل أو نخزن أي بيانات شخصية',
+  'ولا نخزن أي بيانات شخصية',
+  'أقصى درجات الدقة',
+  'أعلى مستويات الدقة',
+  'دليل طبي وسريري معتمد',
+  'مبرمجة يدوياً ومختبرة',
+  'لا تغادر جهازك أبداً',
+  'الخصوصية والأمان الكاملين',
 ];
 for (const file of htmlFiles) {
   const rel = path.relative(root, file);
@@ -174,6 +191,51 @@ for (const [name, html] of [['tile EN', tileEn], ['tile AR', tileAr]]) {
 const notFound = fs.readFileSync(path.join(root, '404.html'), 'utf8');
 check(notFound.includes('directoryPaths') && notFound.includes('window.location.replace'),
   '404.html: canonical-variant redirect logic missing');
+
+// Hreflang reciprocity: every indexable page declares itself, its counterpart
+// (when one is declared), and x-default; declared counterparts must declare back.
+{
+  const norm = (p) => (p.length > 1 ? p.replace(/\/$/, '') : p);
+  const pages = new Map(); // normalized canonical pathname -> {rel, noindex, hreflang: Map lang->pathname}
+  for (const file of htmlFiles) {
+    const rel = path.relative(root, file);
+    if (rel === '404.html') continue;
+    const html = fs.readFileSync(file, 'utf8');
+    const canonical = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']+)["']/i)
+      || html.match(/<link\b[^>]*\bhref=["']([^"']+)["'][^>]*\brel=["']canonical["']/i);
+    if (!canonical) continue;
+    const robots = html.match(/<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["']([^"']+)["']/i)
+      || html.match(/<meta\b[^>]*\bcontent=["']([^"']+)["'][^>]*\bname=["']robots["']/i);
+    const hreflang = new Map();
+    for (const tag of html.match(/<link\b[^>]*>/gi) || []) {
+      if (!/\brel=["']alternate["']/i.test(tag)) continue;
+      const lang = tag.match(/\bhreflang=["']([^"']+)["']/i);
+      const href = tag.match(/\bhref=["']([^"']+)["']/i);
+      if (lang && href) hreflang.set(lang[1], norm(new URL(href[1]).pathname));
+    }
+    pages.set(norm(new URL(canonical[1]).pathname), {
+      rel,
+      noindex: Boolean(robots && /noindex/i.test(robots[1])),
+      hreflang,
+    });
+  }
+  for (const [pathname, page] of pages) {
+    if (page.noindex) continue;
+    check(page.hreflang.size > 0, `${page.rel}: indexable page has no hreflang`);
+    check([...page.hreflang.values()].includes(pathname),
+      `${page.rel}: hreflang does not declare itself (${pathname})`);
+    check(page.hreflang.has('x-default'), `${page.rel}: hreflang missing x-default`);
+    for (const [lang, target] of page.hreflang) {
+      if (lang === 'x-default') continue;
+      const targetPage = pages.get(target);
+      check(Boolean(targetPage), `${page.rel}: hreflang ${lang} target not found (${target})`);
+      if (!targetPage) continue;
+      check(!targetPage.noindex, `${page.rel}: hreflang ${lang} points to noindex page (${target})`);
+      check([...targetPage.hreflang.values()].includes(pathname),
+        `${page.rel}: hreflang not reciprocal, ${targetPage.rel} does not declare ${pathname} back`);
+    }
+  }
+}
 
 // Calculator acceptance examples (formula-level; browser interaction is checked separately).
 const bmi = (kg, cm) => kg / ((cm / 100) ** 2);

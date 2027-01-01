@@ -4,7 +4,7 @@
 <head>
 <link rel="preconnect" href="https://pagead2.googlesyndication.com">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4399808216500182" crossorigin="anonymous"></script>
-<meta charset="utf-8"/>
+<meta charset="utf-8"/><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="index, follow" name="robots"/>
 <meta content="#16a34a" name="theme-color"/>
@@ -214,11 +214,11 @@
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="metricInputs">
 <div>
 <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1" for="heightCm">الطول (سنتيمتر - cm)</label>
-<input class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="heightCm" max="260" min="50" placeholder="مثال: 175" step="0.5" type="number" value="175"/>
+<input inputmode="decimal" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="heightCm" max="260" min="50" placeholder="مثال: 175" step="0.5" type="number" value="175"/>
 </div>
 <div>
 <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1" for="weightKg">الوزن (كيلوجرام - kg)</label>
-<input class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="weightKg" max="300" min="20" placeholder="مثال: 70" step="0.1" type="number" value="70"/>
+<input inputmode="decimal" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="weightKg" max="300" min="20" placeholder="مثال: 70" step="0.1" type="number" value="70"/>
 </div>
 </div>
 <!-- Imperial Inputs -->
@@ -226,33 +226,20 @@
 <div class="grid grid-cols-2 gap-4">
 <div>
 <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1" for="heightFeet">الطول (قدم - ft)</label>
-<input class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="heightFeet" max="8" min="2" placeholder="مثال: 5" type="number" value="5"/>
+<input inputmode="decimal" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="heightFeet" max="8" min="2" placeholder="مثال: 5" type="number" value="5"/>
 </div>
 <div>
 <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1" for="heightInches">الطول (بوصة - in)</label>
-<input class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="heightInches" max="11" min="0" placeholder="مثال: 9" type="number" value="9"/>
+<input inputmode="decimal" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="heightInches" max="11" min="0" placeholder="مثال: 9" type="number" value="9"/>
 </div>
 </div>
 <div>
 <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1" for="weightLbs">الوزن (رطل / باوند - lbs)</label>
-<input class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="weightLbs" max="700" min="40" placeholder="مثال: 154" step="0.5" type="number" value="154"/>
+<input inputmode="decimal" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition text-right" id="weightLbs" max="700" min="40" placeholder="مثال: 154" step="0.5" type="number" value="154"/>
 </div>
 </div>
 <!-- Demographics -->
-<div class="grid grid-cols-2 gap-4 pt-2 border-t border-gray-100">
-<div>
-<label class="block text-xs font-bold text-gray-500 mb-1" for="userAge">العمر (اختياري)</label>
-<input class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-sm text-gray-800 text-right" id="userAge" max="120" min="2" placeholder="مثال: 28" type="number" value="28"/>
-</div>
-<div>
-<label class="block text-xs font-bold text-gray-500 mb-1" for="userGender">الجنس</label>
-<select class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-sm text-gray-800 bg-white" id="userGender">
-<option value="unspecified">عام / غير محدد</option>
-<option value="male">ذكر</option>
-<option value="female">أنثى</option>
-</select>
-</div>
-</div>
+
 <!-- Results Display Box -->
 <div aria-atomic="true" aria-live="polite" class="bg-gradient-to-r from-gray-900 to-emerald-950 text-white rounded-2xl p-6 space-y-5 shadow-lg">
 <div class="flex justify-between items-center">
@@ -301,7 +288,7 @@
 <!-- Introduction & Master Guide -->
 <section class="bg-white rounded-3xl p-6 sm:p-10 border border-gray-100 shadow-sm space-y-6">
 <div class="space-y-2">
-<span class="text-green-600 text-xs font-bold uppercase tracking-wider">دليل طبي وسريري معتمد</span>
+<span class="text-green-600 text-xs font-bold uppercase tracking-wider">دليل مؤشر كتلة الجسم</span>
 <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">الدليل الشامل لمؤشر كتلة الجسم (BMI) وصحة الوزن المثالي</h2>
 </div>
 <p class="text-base text-gray-600 leading-relaxed">
@@ -422,7 +409,7 @@
 <td class="p-3.5 font-bold text-purple-700">سمنة مفرطة / خطيرة (الدرجة الثالثة)</td>
 <td class="p-3.5">≥ 40.0 كجم/م²</td>
 <td class="p-3.5">≥ 37.5 كجم/م²</td>
-<td class="p-3.5 text-purple-700 font-bold">خطر سريري داهم يتطلب تدخلاً طبياً عاجلاً</td>
+<td class="p-3.5 text-purple-700 font-bold">مخاطر صحية مرتفعة — يُنصح بمراجعة مختص صحي</td>
 </tr>
 </tbody>
 </table>
@@ -440,7 +427,7 @@
 <span class="text-green-600 font-black">📏</span> نسبة الخصر إلى الطول (WHtR)
                         </h3>
 <p class="text-xs text-gray-600 leading-relaxed">
-                            قاعدة ذهبية معتمدة من المعهد البريطاني للصحة (NICE): <strong>"احرص على أن يكون محيط خصرك أقل من نصف طولك دائماً."</strong> إذا كانت النسبة أقل من 0.5، فإن مستويات الدهون الحشوية في البطن تعد آمنة تماماً.
+                            قاعدة ذهبية معتمدة من المعهد البريطاني للصحة (NICE): <strong>"احرص على أن يكون محيط خصرك أقل من نصف طولك دائماً."</strong> إذا كانت النسبة أقل من 0.5، فإن ذلك يرتبط عادةً بمستويات أقل من الدهون الحشوية في البطن، دون أن يكون ضماناً للسلامة الصحية.
                         </p>
 </div>
 <div class="p-5 rounded-2xl bg-gray-50 border border-gray-100 space-y-2">
@@ -545,7 +532,7 @@
 <p>تختلف الحدود التفسيرية حسب العمر والسياق السكاني. للحصول على تقدير الطاقة استخدم <a class="text-green-600 font-semibold hover:underline" href="/ar/calorie-calculator">حاسبة السعرات</a>، ولتحويل الوزن استخدم <a class="text-green-600 font-semibold hover:underline" href="/ar/weight-converter">محول الوزن</a>. النتيجة لا تستبدل الفحص الطبي أو قياس محيط الخصر أو تقييم التغذية.</p>
 </section>
 <section class="mt-10 bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-sm space-y-5"><h2 class="text-2xl font-bold text-gray-900">حدود المؤشر</h2><p>يصلح BMI للمقارنة العامة بين الوزن والطول، لكنه لا يصف العضلات أو توزيع الدهون ولا يناسب كل الأعمار والسياقات. سجّل تاريخ القياس، واستخدم ظروفاً متشابهة، وناقش النتيجة مع مختص عند القلق. لا تجعل رقماً واحداً حكماً على الصحة.</p><h3 class="text-xl font-bold text-gray-900">أدوات مرتبطة</h3><p>حوّل الوحدات عبر <a class="text-green-600 font-semibold hover:underline" href="/ar/weight-converter">محول الوزن</a>، وقدّر الطاقة عبر <a class="text-green-600 font-semibold hover:underline" href="/ar/calorie-calculator">حاسبة السعرات</a>. كلاهما تقديري ولا يستبدل الفحص الطبي.</p></section>
-<section aria-labelledby="mmc-expanded-title" class="mmc-expanded"><h2 id="mmc-expanded-title">كيف تقرأ نتيجة مؤشر كتلة الجسم</h2><p>مؤشر كتلة الجسم BMI هو مقياس حسابي شائع يربط الوزن بالطول، ويستخدم كأداة أولية لتصنيف الوزن لدى البالغين. لا يقيس نسبة الدهون مباشرة ولا يميز بين العضلات والدهون، لذلك لا ينبغي تفسير الرقم منفرداً على أنه تشخيص طبي. الحاسبة تعطيك قيمة المؤشر وتصنيفاً عاماً، ويمكن استعمالها كنقطة بداية لفهم الوزن بالنسبة إلى الطول.</p><h3>طريقة الاستخدام خطوة بخطوة</h3><p>للحصول على نتيجة مناسبة، أدخل الطول والوزن بالوحدات المطلوبة وتأكد من عدم إدخال الطول بالسنتيمتر في خانة الأمتار. المعادلة الأساسية للبالغين هي الوزن بالكيلوغرام مقسوماً على مربع الطول بالمتر. بعد ظهور النتيجة، انظر إلى الفئة المرافقة لها ولاحظ أن الفئات العامة لا تناسب الأطفال بنفس الطريقة.</p><div class="mmc-example"><strong>مثال توضيحي:</strong> مثال: وزن 70 كغ وطول 1.75 م يعطي BMI يقارب 22.9. هذا الرقم يقع ضمن النطاق المعتاد للبالغين، لكن تقييم الصحة الفعلي قد يحتاج إلى معلومات إضافية مثل محيط الخصر، الكتلة العضلية، العمر والتاريخ الصحي.</div><h3>ما الذي يجب الانتباه إليه؟</h3><ul><li>تأكد من الوحدات والقيم المدخلة قبل اعتماد النتيجة.</li><li>استعمل النتيجة كأداة مساعدة، وراجع المصدر الرسمي عندما يكون الحساب مرتبطاً بقانون أو ضريبة أو استحقاق وظيفي.</li><li>لا تقرّب الأرقام في منتصف العملية إذا كنت تحتاج إلى نتيجة دقيقة؛ اترك التقريب للنتيجة النهائية.</li><li>إذا تغيرت القاعدة أو تغيرت بياناتك، أعد الحساب بدل استعمال نتيجة قديمة.</li></ul></section><section class="bg-amber-50 border border-amber-200 rounded-2xl p-5 my-8 text-sm text-gray-700 leading-relaxed"><strong>تقدير تعليمي — ليست نصيحة طبية.</strong> النتيجة لا تشخص الحالة الصحية ولا تقيس دهون الجسم مباشرة. استشر مختصًا مؤهلًا للقرارات الصحية الشخصية. آخر مراجعة: 31 ديسمبر 2026.</section></main>
+<section aria-labelledby="mmc-expanded-title" class="mmc-expanded"><h2 id="mmc-expanded-title">كيف تقرأ نتيجة مؤشر كتلة الجسم</h2><p>مؤشر كتلة الجسم BMI هو مقياس حسابي شائع يربط الوزن بالطول، ويستخدم كأداة أولية لتصنيف الوزن لدى البالغين. لا يقيس نسبة الدهون مباشرة ولا يميز بين العضلات والدهون، لذلك لا ينبغي تفسير الرقم منفرداً على أنه تشخيص طبي. الحاسبة تعطيك قيمة المؤشر وتصنيفاً عاماً، ويمكن استعمالها كنقطة بداية لفهم الوزن بالنسبة إلى الطول.</p><h3>طريقة الاستخدام خطوة بخطوة</h3><p>للحصول على نتيجة مناسبة، أدخل الطول والوزن بالوحدات المطلوبة وتأكد من عدم إدخال الطول بالسنتيمتر في خانة الأمتار. المعادلة الأساسية للبالغين هي الوزن بالكيلوغرام مقسوماً على مربع الطول بالمتر. بعد ظهور النتيجة، انظر إلى الفئة المرافقة لها ولاحظ أن الفئات العامة لا تناسب الأطفال بنفس الطريقة.</p><div class="mmc-example"><strong>مثال توضيحي:</strong> مثال: وزن 70 كغ وطول 1.75 م يعطي BMI يقارب 22.9. هذا الرقم يقع ضمن النطاق المعتاد للبالغين، لكن تقييم الصحة الفعلي قد يحتاج إلى معلومات إضافية مثل محيط الخصر، الكتلة العضلية، العمر والتاريخ الصحي.</div><h3>ما الذي يجب الانتباه إليه؟</h3><ul><li>تأكد من الوحدات والقيم المدخلة قبل اعتماد النتيجة.</li><li>استعمل النتيجة كأداة مساعدة، وراجع المصدر الرسمي عندما يكون الحساب مرتبطاً بقانون أو ضريبة أو استحقاق وظيفي.</li><li>لا تقرّب الأرقام في منتصف العملية إذا كنت تحتاج إلى نتيجة دقيقة؛ اترك التقريب للنتيجة النهائية.</li><li>إذا تغيرت القاعدة أو تغيرت بياناتك، أعد الحساب بدل استعمال نتيجة قديمة.</li></ul></section><section class="bg-amber-50 border border-amber-200 rounded-2xl p-5 my-8 text-sm text-gray-700 leading-relaxed"><strong>تقدير تعليمي — ليست نصيحة طبية.</strong> النتيجة لا تشخص الحالة الصحية ولا تقيس دهون الجسم مباشرة، وقد لا تناسب الحمل أو الأطفال والمراهقين أو كبار السن أو ذوي الكتلة العضلية العالية. استشر مختصًا مؤهلًا للقرارات الصحية الشخصية. <span class="block mt-2">المصادر: <a class="text-green-700 font-semibold underline" href="https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight" rel="noopener">منظمة الصحة العالمية (WHO) — السمنة وزيادة الوزن</a> و<a class="text-green-700 font-semibold underline" href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html" rel="noopener">CDC — فئات مؤشر كتلة الجسم للبالغين</a>. آخر مراجعة: 31 ديسمبر 2026.</span></section></main>
 <!-- Footer -->
 <section class="mmc-content-rich"><figure class="mmc-visual"><img alt="رسم توضيحي لطريقة عمل الحاسبة" decoding="async" loading="lazy" src="/ar/assets/illustrations/health.svg"/ width="120" height="120"><figcaption>رسم توضيحي: من إدخال البيانات إلى الحساب ثم قراءة النتيجة.</figcaption></figure><h2>حاسبة مؤشر كتلة الجسم BMI: فهم النتيجة بطريقة صحيحة</h2><p>تحسب حاسبة BMI مؤشر كتلة الجسم اعتماداً على الوزن والطول، ثم تعرض قيمة تساعدك على فهم موقع الوزن بالنسبة إلى الطول. المؤشر أداة فرز عامة وليس تشخيصاً طبياً، لذلك لا ينبغي استعماله وحده للحكم على الحالة الصحية أو تركيب الجسم.</p><h3>كيف يتم حساب BMI</h3><p>في النظام المتري، الصيغة هي: الوزن بالكيلوغرام ÷ مربع الطول بالمتر. مثال: شخص يزن 70 كغ وطوله 1.75 م تكون قيمته تقريباً 22.9. كلما تغير الوزن أو الطول تتغير النتيجة تلقائياً، لذلك أدخل القياسات الحالية وليس أرقاماً قديمة.</p><h3>كيف تقرأ النتيجة</h3><p>للبالغين، تستخدم الجهات الصحية عادة نطاقات BMI كأداة أولية لتصنيف الوزن. لكن العمر، الكتلة العضلية، الحمل، توزيع الدهون والحالة الصحية كلها عوامل قد تجعل التفسير الفردي مختلفاً. الرياضي ذو الكتلة العضلية العالية قد يحصل على BMI مرتفع رغم انخفاض نسبة الدهون لديه.</p><h3>متى تحتاج إلى تقييم إضافي</h3><p>إذا كان هدفك فقدان الوزن أو زيادته، اجمع BMI مع محيط الخصر، النشاط البدني، العادات الغذائية والتقييم الصحي المناسب. بالنسبة للأطفال والمراهقين، لا تستخدم نطاقات البالغين؛ يلزم تفسير خاص يعتمد على العمر والجنس والنمو.</p><div class="mmc-note">تنبيه: النتيجة التي تعرضها الحاسبة تعتمد على المدخلات والنموذج الحسابي في هذه الصفحة. في المسائل القانونية أو الطبية أو الضريبية، راجع الجهة المختصة قبل الاعتماد على النتيجة النهائية.</div></section><footer class="mmc-footer" dir="rtl"><div class="mmc-footer-inner"><div class="mmc-footer-brand"><a class="mmc-footer-logo" href="/ar/">MyMega<span>Calculator</span></a><p>حاسبات عربية مجانية وسهلة الاستخدام لفهم الأرقام وإنجاز الحسابات اليومية بسرعة ووضوح.</p><div class="mmc-footer-trust">🔒 تتم الحسابات داخل المتصفح ولا نطلب تخزين مدخلات الحاسبات.</div></div><div><h3>الحاسبات</h3><a href="/ar/percentage-calculator">النسبة المئوية</a><a href="/ar/loan-calculator">القروض</a><a href="/ar/age-calculator">العمر</a><a href="/ar/bmi-calculator">كتلة الجسم BMI</a><a href="/ar/weight-converter">تحويل الوزن</a><a href="/ar/square-footage-calculator">المساحة</a></div><div><h3>المحتوى</h3><a href="/ar/categories/">التصنيفات</a><a href="/ar/blog">المدونة العربية</a><a href="/ar/about-us">من نحن</a><a href="/ar/author-alex-morgan">سياسة التحرير</a><a href="/ar/privacy-policy">سياسة الخصوصية</a><a href="/ar/cookie-policy">سياسة ملفات الارتباط</a><a href="/ar/terms-of-service">شروط الخدمة</a><a href="/ar/contact">اتصل بنا</a></div></div><div class="mmc-footer-bottom">© 2026 MyMegaCalculator.com — جميع الحقوق محفوظة.</div></footer>
 <!-- Interactive JavaScript -->
@@ -585,6 +572,22 @@
             calculateBmi();
         }
 
+        function clearBmiResults() {
+            bmiScoreResult.textContent = '—';
+            bmiCategoryText.textContent = '—';
+            bmiCategoryBadge.textContent = '—';
+            healthyWeightResult.textContent = '—';
+            document.querySelectorAll('[data-bmi-label]').forEach(el => {
+                el.style.fontWeight = '600';
+                el.style.textDecoration = 'none';
+                el.removeAttribute('aria-current');
+            });
+            document.querySelectorAll('[data-bmi-segment]').forEach(el => {
+                el.style.opacity = '1';
+                el.style.boxShadow = 'none';
+            });
+        }
+
         function calculateBmi() {
             const unit = document.querySelector('input[name="unitType"]:checked').value;
             let weightInKg = 0;
@@ -593,7 +596,7 @@
             if (unit === 'metric') {
                 const cm = parseFloat(heightCm.value) || 0;
                 const kg = parseFloat(weightKg.value) || 0;
-                if (cm <= 0 || kg <= 0) return;
+                if (!(cm > 0) || !(kg > 0)) { clearBmiResults(); return; }
                 heightInM = cm / 100;
                 weightInKg = kg;
             } else {
@@ -601,14 +604,15 @@
                 const inches = parseFloat(heightInches.value) || 0;
                 const lbs = parseFloat(weightLbs.value) || 0;
                 const totalInches = (ft * 12) + inches;
-                if (totalInches <= 0 || lbs <= 0) return;
+                if (!(ft >= 0) || !(inches >= 0) || !(totalInches > 0) || !(lbs > 0)) { clearBmiResults(); return; }
                 heightInM = totalInches * 0.0254;
                 weightInKg = lbs * 0.45359237;
             }
 
-            if (heightInM <= 0 || weightInKg <= 0) return;
+            if (!(heightInM > 0) || !(weightInKg > 0)) { clearBmiResults(); return; }
 
             const bmi = weightInKg / (heightInM * heightInM);
+            if (!Number.isFinite(bmi)) { clearBmiResults(); return; }
             bmiScoreResult.textContent = bmi.toFixed(1);
 
             // Healthy Weight Range (BMI 18.5 to 24.9)

@@ -3,7 +3,7 @@
 <head>
 <link rel="preconnect" href="https://pagead2.googlesyndication.com">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4399808216500182" crossorigin="anonymous"></script>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#16a34a">
@@ -233,15 +233,15 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
                         <label for="roomLength" id="lengthLabel" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">Room Length (ft)</label>
-                        <input type="number" id="roomLength" value="14" min="1" max="500" step="0.5" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition">
+                        <input inputmode="decimal" type="number" id="roomLength" value="14" min="1" max="500" step="0.5" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition">
                     </div>
                     <div>
                         <label for="roomWidth" id="widthLabel" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">Room Width (ft)</label>
-                        <input type="number" id="roomWidth" value="12" min="1" max="500" step="0.5" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition">
+                        <input inputmode="decimal" type="number" id="roomWidth" value="12" min="1" max="500" step="0.5" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition">
                     </div>
                     <div>
                         <label for="roomHeight" id="heightLabel" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">Ceiling Height (ft)</label>
-                        <input type="number" id="roomHeight" value="9" min="1" max="100" step="0.5" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition">
+                        <input inputmode="decimal" type="number" id="roomHeight" value="9" min="1" max="100" step="0.5" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-base font-semibold text-gray-900 transition">
                     </div>
                 </div>
 
@@ -249,11 +249,11 @@
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2 border-t border-gray-100">
                     <div>
                         <label for="doorsCount" class="block text-xs font-bold text-gray-600 mb-1">Doors (Count)</label>
-                        <input type="number" id="doorsCount" value="1" min="0" max="20" class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-sm text-gray-900">
+                        <input inputmode="decimal" type="number" id="doorsCount" value="1" min="0" max="20" class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-sm text-gray-900">
                     </div>
                     <div>
                         <label for="windowsCount" class="block text-xs font-bold text-gray-600 mb-1">Windows (Count)</label>
-                        <input type="number" id="windowsCount" value="2" min="0" max="20" class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-sm text-gray-900">
+                        <input inputmode="decimal" type="number" id="windowsCount" value="2" min="0" max="20" class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-sm text-gray-900">
                     </div>
                     <div>
                         <label for="coatsCount" class="block text-xs font-bold text-gray-600 mb-1">Number of Coats</label>
@@ -265,7 +265,7 @@
                     </div>
                     <div>
                         <label for="canPrice" class="block text-xs font-bold text-gray-600 mb-1">Price / Can (Optional)</label>
-                        <input type="number" id="canPrice" placeholder="e.g. 35" min="0" step="1" class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-sm text-gray-900">
+                        <input inputmode="decimal" type="number" id="canPrice" placeholder="e.g. 35" min="0" step="1" class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-green-500 focus:outline-none text-sm text-gray-900">
                     </div>
                 </div>
 
@@ -732,15 +732,26 @@
 
         function calculatePaint() {
             const unit = document.querySelector('input[name="unitType"]:checked').value;
-            const l = parseFloat(roomLength.value) || 0;
-            const w = parseFloat(roomWidth.value) || 0;
-            const h = parseFloat(roomHeight.value) || 0;
-            const doors = parseInt(doorsCount.value) || 0;
-            const windows = parseInt(windowsCount.value) || 0;
-            const coats = parseInt(coatsCount.value) || 2;
-            const price = parseFloat(canPrice.value) || 0;
+            const l = Number(roomLength.value);
+            const w = Number(roomWidth.value);
+            const h = Number(roomHeight.value);
+            const doors = Number(doorsCount.value);
+            const windows = Number(windowsCount.value);
+            const coats = Number(coatsCount.value);
+            const price = canPrice.value.trim() === '' ? 0 : Number(canPrice.value);
 
-            if (l <= 0 || w <= 0 || h <= 0) return;
+            if (!(l > 0) || !(w > 0) || !(h > 0)
+                || !Number.isInteger(doors) || doors < 0
+                || !Number.isInteger(windows) || windows < 0
+                || !Number.isInteger(coats) || coats < 1
+                || !(price >= 0)) {
+                resGrossArea.textContent = '—';
+                resNetArea.textContent = '—';
+                resExactVolume.textContent = '—';
+                resCansCount.textContent = '—';
+                resEstimatedCost.textContent = '—';
+                return;
+            }
 
             const perimeter = 2 * (l + w);
             const grossArea = perimeter * h;
@@ -763,6 +774,14 @@
             const totalAreaToCover = netArea * coats;
             const exactVolume = totalAreaToCover / coveragePerUnit;
             const cansNeeded = Math.ceil(exactVolume);
+            if (!Number.isFinite(exactVolume) || !Number.isFinite(cansNeeded)) {
+                resGrossArea.textContent = '—';
+                resNetArea.textContent = '—';
+                resExactVolume.textContent = '—';
+                resCansCount.textContent = '—';
+                resEstimatedCost.textContent = '—';
+                return;
+            }
 
             const areaUnit = unit === 'meters' ? 'm²' : 'sq ft';
             const volUnit = unit === 'meters' ? 'liters' : 'gallons';
